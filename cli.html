@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CLI Simulator — ISF Exam Preparation</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="topbar">
+    <a href="index.html" class="topbar-brand">ISF Prep</a>
+    <button class="burger" id="burger" aria-label="Menu" onclick="var l=document.querySelector('.topbar-links');l.classList.toggle('open');this.textContent=l.classList.contains('open')?'\u2715':'\u2630'">☰</button>
+    <div class="topbar-links">
+      <a href="index.html">Home</a>
+      <a href="quiz-setup.html">Quiz</a>
+      <a href="flashcards.html">Flashcards</a>
+      <a href="lectures.html">Lectures</a>
+      <a href="summary.html">Summary</a>
+      <a href="commands.html">Commands</a>
+      <a href="cli.html" class="active">CLI Sim</a>
+    </div>
+  </nav>
+
+  <main class="container fade-in">
+
+    <!-- ════════════ SETUP PANEL ════════════ -->
+    <div id="setup-panel">
+      <h1>CLI Simulator</h1>
+      <p class="notice">Practice real-world command-line scenarios. Commands are case-sensitive. Content may contain inaccuracies — verify with course materials.</p>
+
+      <div class="card">
+        <h3>Difficulty</h3>
+        <div class="pill-row" style="margin-bottom:20px">
+          <button class="diff-pill pill active" data-diff="all">All</button>
+          <button class="diff-pill pill" data-diff="easy">Easy</button>
+          <button class="diff-pill pill" data-diff="hard">Hard</button>
+        </div>
+
+        <h3>Categories</h3>
+        <div style="display:flex;gap:8px;margin-bottom:10px">
+          <button class="btn-sm" id="btn-select-all" style="font-size:12px;padding:5px 12px">Select All</button>
+          <button class="btn-sm" id="btn-deselect-all" style="font-size:12px;padding:5px 12px">Deselect All</button>
+        </div>
+        <div class="pill-row" id="cat-grid"></div>
+      </div>
+
+      <div style="text-align:center;margin-top:12px">
+        <button class="btn" id="btn-start"><span id="scenario-count">0</span> Scenarios — Start</button>
+      </div>
+    </div>
+
+    <!-- ════════════ SIMULATION PANEL ════════════ -->
+    <div id="sim-panel" style="display:none">
+
+      <!-- progress bar -->
+      <div class="cli-progress-bar">
+        <div class="cli-progress-fill" id="progress-fill"></div>
+      </div>
+      <div class="cli-meta-row">
+        <span id="sim-progress">1 / 10</span>
+        <span>
+          <span class="cli-badge" id="sim-difficulty">EASY</span>
+          <span class="cli-badge" id="sim-category">Linux</span>
+        </span>
+      </div>
+
+      <!-- scenario -->
+      <div class="card cli-scenario-card">
+        <div class="cli-scenario-label">SCENARIO</div>
+        <p id="sim-scenario" class="cli-scenario-text"></p>
+      </div>
+
+      <!-- terminal input area -->
+      <div class="cli-terminal" id="input-area">
+        <!-- dynamically rendered -->
+      </div>
+      <p class="text-secondary" style="font-size:12px;margin:-6px 0 8px">Press Enter to submit · Case-sensitive</p>
+
+      <!-- feedback -->
+      <div class="cli-feedback" id="feedback-area"></div>
+
+      <!-- action buttons -->
+      <div class="cli-actions">
+        <button class="btn-sm" id="btn-back" style="display:none">← Back</button>
+        <span style="flex:1"></span>
+        <button class="btn-sm" id="btn-skip">Skip »</button>
+        <button class="btn" id="btn-submit">Submit</button>
+        <button class="btn" id="btn-next" style="display:none">Next →</button>
+      </div>
+    </div>
+
+    <!-- ════════════ RESULTS PANEL ════════════ -->
+    <div id="result-panel" style="display:none">
+      <h1 style="text-align:center">Results</h1>
+
+      <div class="card" style="text-align:center;padding:32px">
+        <div class="cli-result-pct" id="res-pct">0%</div>
+        <div style="color:var(--text-secondary);margin-top:8px">
+          Score: <strong id="res-score">0 / 0</strong> · Skipped: <strong id="res-skipped">0</strong>
+        </div>
+      </div>
+
+      <div style="text-align:center;margin:12px 0">
+        <button class="btn" id="btn-restart">← Try Again</button>
+      </div>
+
+      <div class="card">
+        <h3>Review</h3>
+        <div class="pill-row" id="review-filters"></div>
+        <div id="review-list" style="margin-top:16px"></div>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="js/cli-data.js"></script>
+  <script src="js/cli.js"></script>
+  <script src="js/particles.js"></script>
+</body>
+</html>

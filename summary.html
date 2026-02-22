@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Summary — ISF Exam Preparation</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="topbar">
+    <a href="index.html" class="topbar-brand">ISF Prep</a>
+    <button class="burger" id="burger" aria-label="Menu" onclick="var l=document.querySelector('.topbar-links');l.classList.toggle('open');this.textContent=l.classList.contains('open')?'\u2715':'\u2630'">☰</button>
+    <div class="topbar-links">
+      <a href="index.html">Home</a>
+      <a href="quiz-setup.html">Quiz</a>
+      <a href="flashcards.html">Flashcards</a>
+      <a href="lectures.html">Lectures</a>
+      <a href="summary.html" class="active">Summary</a>
+      <a href="commands.html">Commands</a>
+      <a href="cli.html">CLI Sim</a>
+    </div>
+  </nav>
+
+  <main class="container fade-in">
+    <h1>Quick Summary</h1>
+    <p class="notice">This summary may not cover all topics — use it alongside official lecture notes.</p>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         TABLE OF CONTENTS
+         ═══════════════════════════════════════════════════════════ -->
+    <div class="card">
+      <h3>Contents</h3>
+      <p style="margin-bottom:6px;color:var(--text-secondary);font-size:13px"><em>Lectures 1–4 · Security Principles &amp; Infrastructure</em></p>
+      <ol class="summary-toc">
+        <li><a href="#cube">The Cybersecurity Cube &amp; CIA Triad</a></li>
+        <li><a href="#threats">Threat Landscape &amp; Social Engineering</a></li>
+        <li><a href="#malware">Malware Taxonomy &amp; Attack Vectors</a></li>
+        <li><a href="#app-attacks">Application-Layer Exploits</a></li>
+        <li><a href="#net-infra">Network Security Infrastructure</a></li>
+        <li><a href="#net-services">Network Services, Protocols &amp; AAA</a></li>
+        <li><a href="#endpoints">Endpoint Protection &amp; System Hardening</a></li>
+      </ol>
+      <p style="margin-bottom:6px;color:var(--text-secondary);font-size:13px"><em>Lectures 5–7 · Cryptography &amp; Cloud Security</em></p>
+      <ol class="summary-toc" start="8">
+        <li><a href="#crypto">Cryptography Fundamentals</a></li>
+        <li><a href="#obfuscation">Data Obfuscation &amp; Steganography</a></li>
+        <li><a href="#hashing">Hashing &amp; Data Integrity</a></li>
+        <li><a href="#pki">PKI &amp; Digital Signatures</a></li>
+        <li><a href="#cloud">Virtualization &amp; Cloud Security</a></li>
+      </ol>
+      <p style="margin-bottom:6px;color:var(--text-secondary);font-size:13px"><em>Lectures 8–10 · Assessment, Forensics &amp; Incident Response</em></p>
+      <ol class="summary-toc" start="13">
+        <li><a href="#assessment">Security Assessments &amp; Vulnerability Scanning</a></li>
+        <li><a href="#testing">Network Testing &amp; Threat Intelligence</a></li>
+        <li><a href="#risk">CVSS, Risk Management &amp; Profiling</a></li>
+        <li><a href="#forensics">Digital Forensics &amp; Evidence Handling</a></li>
+        <li><a href="#intrusion">Intrusion Analysis Models</a></li>
+        <li><a href="#ir">Incident Response &amp; Business Continuity</a></li>
+      </ol>
+
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         LECTURES 1–4
+         ═══════════════════════════════════════════════════════════ -->
+
+    <!-- 1. Cybersecurity Cube & CIA Triad -->
+    <section id="cube" class="card">
+      <h2>1. The Cybersecurity Cube &amp; CIA Triad</h2>
+      <p>A multi-dimensional model for organizing defense-in-depth strategies across three dimensions.</p>
+
+      <h3>The Three Dimensions</h3>
+      <table class="summary-table">
+        <thead><tr><th>Dimension</th><th>Components</th><th>Strategic Impact</th></tr></thead>
+        <tbody>
+          <tr><td>Security Principles</td><td>Confidentiality, Integrity, Availability (CIA)</td><td>The <strong>Goal</strong> — what we protect</td></tr>
+          <tr><td>Data States</td><td>At Rest, In Transit, In Process</td><td>The <strong>Environment</strong> — where data lives</td></tr>
+          <tr><td>Safeguards</td><td>Technology, Policies/Practices, Education/Training</td><td>The <strong>Method</strong> — how we protect</td></tr>
+        </tbody>
+      </table>
+
+      <h3>CIA Triad</h3>
+      <ul class="summary-list">
+        <li><strong>Confidentiality</strong> — Only authorized individuals, entities, or processes can access sensitive information (encryption, access controls)</li>
+        <li><strong>Integrity</strong> — Data is accurate, consistent, and unaltered throughout its lifecycle (hashing, validation checks)</li>
+        <li><strong>Availability</strong> — Systems and data are accessible whenever needed (redundancy, fault tolerance)</li>
+      </ul>
+
+      <h3>Data States — Deep Dive</h3>
+      <table class="summary-table">
+        <thead><tr><th>State</th><th>Description</th><th>Storage Types / Methods</th></tr></thead>
+        <tbody>
+          <tr><td>At Rest</td><td>Data stored on physical/virtual media</td><td>DAS, RAID, NAS, SAN, Cloud Storage</td></tr>
+          <tr><td>In Transit</td><td>Data moving between devices</td><td>Wired (copper/fiber), Wireless, Sneaker net</td></tr>
+          <tr><td>In Process</td><td>Data being captured, retrieved, or updated</td><td>Managed via hashing, validation, access controls</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Safeguards &amp; Rights Management</h3>
+      <ul class="summary-list">
+        <li><strong>Tokenization</strong> — Replaces sensitive data with a random, mathematically unrelated value; preserves data format without encryption</li>
+        <li><strong>DRM (Digital Rights Management)</strong> — Protects copyrighted material (music, films, books)</li>
+        <li><strong>IRM (Information Rights Management)</strong> — Protects organizational email and files</li>
+      </ul>
+      <p style="margin-top:8px;color:var(--text-secondary);font-size:13px"><em>Key Insight: Not all data requires the same level of protection. Categorize integrity needs: Critical, High, Medium, Low.</em></p>
+    </section>
+
+    <!-- 2. Threat Landscape & Social Engineering -->
+    <section id="threats" class="card">
+      <h2>2. Threat Landscape &amp; Social Engineering</h2>
+
+      <h3>Internal vs. External Threats</h3>
+      <table class="summary-table">
+        <thead><tr><th>Source</th><th>Description</th><th>Examples</th></tr></thead>
+        <tbody>
+          <tr><td>Internal</td><td>Employees, contractors, trusted partners</td><td>Sabotage, accidental infection, infected media</td></tr>
+          <tr><td>Amateurs</td><td>"Script kiddies" using existing tools</td><td>Known vulnerability exploits</td></tr>
+          <tr><td>Hackers</td><td>White Hat (ethical), Grey Hat, Black Hat</td><td>Varying motivation and authorization</td></tr>
+          <tr><td>Organized</td><td>Hacktivists, Terrorists, State-sponsored (APT)</td><td>Advanced Persistent Threats, espionage</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Vulnerability Domains</h3>
+      <table class="summary-table">
+        <thead><tr><th>Domain</th><th>Key Vulnerabilities</th></tr></thead>
+        <tbody>
+          <tr><td>User</td><td>No security awareness, data theft, unauthorized VPNs/downloads</td></tr>
+          <tr><td>Device</td><td>Unattended power-on, outdated software, unauthorized USB</td></tr>
+          <tr><td>LAN</td><td>Rogue wireless users, misconfigured firewalls, unauthorized wiring closet access</td></tr>
+          <tr><td>Private Cloud</td><td>Config errors, unauthorized probing, remote exfiltration</td></tr>
+          <tr><td>Public Cloud</td><td>Shared infrastructure vulnerabilities, account hijacking</td></tr>
+          <tr><td>Application</td><td>Data loss, development flaws (SQL/XSS), server downtime</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Social Engineering Tactics</h3>
+      <div class="tag-grid">
+        <span class="badge">Authority &amp; Intimidation</span>
+        <span class="badge">Consensus</span>
+        <span class="badge">Scarcity &amp; Urgency</span>
+        <span class="badge">Familiarity &amp; Trust</span>
+      </div>
+
+      <h3>Deception Methods</h3>
+      <table class="summary-table">
+        <thead><tr><th>Method</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td>Pretexting</td><td>Lying about a situation to gain access</td></tr>
+          <tr><td>Quid Pro Quo</td><td>Offering something in exchange for information</td></tr>
+          <tr><td>Tailgating / Piggybacking</td><td>Following authorized person into restricted area (Defense: <em>Mantrap</em>)</td></tr>
+          <tr><td>Shoulder Surfing</td><td>Observing credentials visually</td></tr>
+          <tr><td>Dumpster Diving</td><td>Searching trash for sensitive info (Defense: <em>shredding / burn bags</em>)</td></tr>
+          <tr><td>Watering Hole</td><td>Infecting websites a target group frequents</td></tr>
+          <tr><td>Typosquatting</td><td>Registering domains similar to legitimate ones (e.g., g00gle.com)</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Defense Blueprint</h3>
+      <ul class="summary-list">
+        <li><strong>Strict Verification</strong> — Never disclose credentials via email, chat, or phone</li>
+        <li><strong>Education</strong> — Constant training on current social engineering tactics</li>
+        <li><strong>Ownership</strong> — Employees feel personally responsible for security</li>
+        <li><strong>Resistance</strong> — Training staff to resist pressure from unknown individuals</li>
+      </ul>
+    </section>
+
+    <!-- 3. Malware Taxonomy & Attack Vectors -->
+    <section id="malware" class="card">
+      <h2>3. Malware Taxonomy &amp; Attack Vectors</h2>
+
+      <h3>Malware Types</h3>
+      <table class="summary-table">
+        <thead><tr><th>Type</th><th>Behavior</th></tr></thead>
+        <tbody>
+          <tr><td>Virus</td><td>Replicates by inserting code into legitimate programs; requires execution</td></tr>
+          <tr><td>Worm</td><td>Independent; self-replicates via network vulnerabilities</td></tr>
+          <tr><td>Trojan Horse</td><td>Disguised as legitimate software</td></tr>
+          <tr><td>Logic Bomb</td><td>Remains inactive until triggered by a date or event</td></tr>
+          <tr><td>Ransomware</td><td>Encrypts data, demands untraceable payment</td></tr>
+          <tr><td>Rootkit</td><td>Modifies OS to create a backdoor; uses privilege escalation</td></tr>
+          <tr><td>Backdoor / RAT</td><td>Bypasses standard authentication for remote admin control</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Advanced Threats</h3>
+      <ul class="summary-list">
+        <li><strong>APT (Advanced Persistent Threat)</strong> — Continuous, multi-actor attacks using sophisticated espionage</li>
+        <li><strong>Adversarial AI</strong> — Tainting data in ML algorithms to negatively impact outcomes</li>
+        <li><strong>Supply Chain Attacks</strong> — Intercepting components or software from third-party sources</li>
+        <li><strong>Zero-Day</strong> — Exploiting vulnerabilities before vendor patch; <em>Window of Vulnerability</em> = discovery → patch</li>
+      </ul>
+
+      <h3>Network &amp; Device Attacks</h3>
+      <table class="summary-table">
+        <thead><tr><th>Attack</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td>DNS Spoofing</td><td>Cache poisoning — introduces false data to redirect traffic</td></tr>
+          <tr><td>DNS Hijacking</td><td>Takes control of DNS information</td></tr>
+          <tr><td>MAC/ARP/IP Spoofing</td><td>Layer 2 attacks; MAC Flooding overwhelms switches</td></tr>
+          <tr><td>MitM / MitMO</td><td>Intercepts communications; mobile variant exfiltrates device data</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Wireless &amp; Mobile Threats</h3>
+      <div class="tag-grid">
+        <span class="badge">Grayware (tracking/ads)</span>
+        <span class="badge">Smishing (SMS phishing)</span>
+        <span class="badge">Rogue APs / Evil Twins</span>
+        <span class="badge">RF Jamming</span>
+        <span class="badge">Bluejacking / Bluesnarfing</span>
+        <span class="badge">Keylogging (SW &amp; HW)</span>
+      </div>
+      <p style="margin-top:8px;color:var(--text-secondary);font-size:13px"><em>Exam Tip: WEP is insecure (no key management — key recoverable via traffic observation). WPA2 fixes this.</em></p>
+    </section>
+
+    <!-- 4. Application-Layer Exploits -->
+    <section id="app-attacks" class="card">
+      <h2>4. Application-Layer Exploits</h2>
+
+      <h3>Code Injection (Input Validation Failure)</h3>
+      <table class="summary-table">
+        <thead><tr><th>Type</th><th>Target</th></tr></thead>
+        <tbody>
+          <tr><td>SQL Injection</td><td>Database manipulation via entry fields</td></tr>
+          <tr><td>XML Injection</td><td>Corrupts XML data processing</td></tr>
+          <tr><td>DLL Injection</td><td>Tricks app into calling malicious DLL</td></tr>
+          <tr><td>LDAP Injection</td><td>Extracts sensitive directory information</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Web Vulnerabilities — Step by Step</h3>
+      <table class="summary-table">
+        <thead><tr><th>Attack</th><th>Steps</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>XSS (Cross-Site Scripting)</td>
+            <td>1. Attacker injects script → 2. Victim visits page → 3. Script steals cookies/tokens → 4. Attacker impersonates user</td>
+          </tr>
+          <tr>
+            <td>CSRF (Cross-Site Request Forgery)</td>
+            <td>1. Victim authenticated to trusted site → 2. Visits malicious link → 3. Unauthorized commands sent → 4. Trusted site executes as victim</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Advanced Application Attacks</h3>
+      <div class="tag-grid">
+        <span class="badge">Buffer Overflow</span>
+        <span class="badge">Remote Code Execution (RCE)</span>
+        <span class="badge">Race Conditions (TOC/TOU)</span>
+        <span class="badge">API Attacks</span>
+        <span class="badge">Replay Attack</span>
+        <span class="badge">Directory Traversal</span>
+        <span class="badge">Resource Exhaustion</span>
+      </div>
+
+      <h3>Email Scams</h3>
+      <table class="summary-table">
+        <thead><tr><th>Type</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td>Phishing / Spear Phishing</td><td>Broad vs. highly targeted fraudulent emails</td></tr>
+          <tr><td>Vishing</td><td>Voice-based phishing</td></tr>
+          <tr><td>Pharming</td><td>Redirecting users to fake websites</td></tr>
+          <tr><td>Whaling</td><td>Targeting senior executives</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 5. Network Security Infrastructure -->
+    <section id="net-infra" class="card">
+      <h2>5. Network Security Infrastructure</h2>
+
+      <h3>Firewall Architectures</h3>
+      <table class="summary-table">
+        <thead><tr><th>Type</th><th>Key Features</th></tr></thead>
+        <tbody>
+          <tr><td>Packet Filtering (Stateless)</td><td>Filters on Layer 3/4 info; no memory of past packets</td></tr>
+          <tr><td>Stateful</td><td>Uses state table to track connections (Layers 3–5)</td></tr>
+          <tr><td>Application Gateway (Proxy)</td><td>Filters up to Layer 7; software-based</td></tr>
+          <tr><td>Next-Generation (NGFW)</td><td>Integrated IPS, application awareness, real-time feeds</td></tr>
+          <tr><td>Zone-Based (ZPF)</td><td>Interfaces grouped into zones; traffic blocked by default between zones</td></tr>
+          <tr><td>Transparent</td><td>Filters traffic between bridged interfaces</td></tr>
+        </tbody>
+      </table>
+
+      <h3>DMZ Architecture</h3>
+      <p>Three interfaces: <strong>Inside</strong> (trusted), <strong>Outside</strong> (untrusted), and <strong>DMZ</strong> (semi-exposed servers like web/email).</p>
+
+      <h3>Monitoring Appliances</h3>
+      <table class="summary-table">
+        <thead><tr><th>System</th><th>Purpose</th><th>Trade-off</th></tr></thead>
+        <tbody>
+          <tr><td>IDS (Detection)</td><td>Alerts without stopping traffic</td><td>No latency impact, but passive</td></tr>
+          <tr><td>IPS (Prevention)</td><td>Stops packets in real-time</td><td>Active blocking, may cause latency</td></tr>
+          <tr><td>Cisco AMP</td><td>Advanced malware analysis</td><td>Before/During/After attack lifecycle</td></tr>
+          <tr><td>Cisco WSA / ESA</td><td>Web &amp; Email security gateways</td><td>Uses Cisco Talos intelligence</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 6. Network Services, Protocols & AAA -->
+    <section id="net-services" class="card">
+      <h2>6. Network Services, Protocols &amp; AAA</h2>
+
+      <h3>AAA Framework</h3>
+      <table class="summary-table">
+        <thead><tr><th>Component</th><th>Function</th><th>Why It Matters</th></tr></thead>
+        <tbody>
+          <tr><td>Authentication</td><td>Proving identity</td><td>Accountability &amp; perimeter control</td></tr>
+          <tr><td>Authorization</td><td>Determining permitted actions</td><td>Enforces Principle of Least Privilege</td></tr>
+          <tr><td>Accounting</td><td>Recording actions and time</td><td>Forensics, billing, compliance</td></tr>
+        </tbody>
+      </table>
+
+      <h3>TACACS+ vs. RADIUS</h3>
+      <table class="summary-table">
+        <thead><tr><th>Feature</th><th>TACACS+</th><th>RADIUS</th></tr></thead>
+        <tbody>
+          <tr><td>Transport</td><td>TCP</td><td>UDP</td></tr>
+          <tr><td>Encryption</td><td>Entire Packet</td><td>Password Only</td></tr>
+          <tr><td>Customization</td><td>Per-user command authorization</td><td>No command authorization</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Administrative Protocols</h3>
+      <table class="summary-table">
+        <thead><tr><th>Protocol</th><th>Purpose</th></tr></thead>
+        <tbody>
+          <tr><td>ACLs</td><td><strong>Standard</strong> (Source IP only) vs. <strong>Extended</strong> (IP, Protocol, Ports, Destination)</td></tr>
+          <tr><td>SNMP</td><td>Manager + Agents with MIB database for device management/monitoring</td></tr>
+          <tr><td>NetFlow</td><td>Distinguished by 7 fields: Src IP, Dst IP, Src Port, Dst Port, L3 Protocol, ToS, Input Interface</td></tr>
+          <tr><td>NTP</td><td>Strata hierarchy: <em>Stratum 0</em> (Atomic/GPS) → <em>1</em> (Direct) → <em>2</em> (Network)</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 7. Endpoint Protection & System Hardening -->
+    <section id="endpoints" class="card">
+      <h2>7. Endpoint Protection &amp; System Hardening</h2>
+
+      <h3>Hardening Checklist</h3>
+      <ul class="summary-list">
+        <li>Remove unnecessary services</li>
+        <li>Establish performance <strong>baselines</strong></li>
+        <li>Ensure timely <strong>automated patching</strong> (approve/decline/force updates)</li>
+        <li>Guard against <strong>rogue antivirus</strong>, <strong>fileless attacks</strong> (PowerShell), <strong>scripting malware</strong> (Python/Bash/VBA)</li>
+      </ul>
+
+      <h3>Endpoint Defense Technologies</h3>
+      <table class="summary-table">
+        <thead><tr><th>Technology</th><th>Purpose</th></tr></thead>
+        <tbody>
+          <tr><td>EDR</td><td>Continuously monitors and responds to endpoint threats</td></tr>
+          <tr><td>DLP</td><td>Prevents sensitive data loss or unauthorized access</td></tr>
+          <tr><td>Host-Based Firewalls</td><td>Windows Defender, iptables/nftables, TCP Wrappers</td></tr>
+          <tr><td>Host Encryption</td><td><strong>EFS</strong> (files), <strong>BitLocker</strong> (full disk, requires TPM), <strong>FileVault</strong> (macOS)</td></tr>
+          <tr><td>Boot Integrity</td><td><strong>Secure Boot</strong> (trusted SW only), <strong>Measured Boot</strong> (stronger validation via UEFI)</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Malware Detection Approaches</h3>
+      <table class="summary-table">
+        <thead><tr><th>Approach</th><th>Description</th><th>Tools</th></tr></thead>
+        <tbody>
+          <tr><td>Signature-based</td><td>Recognizes known malware file characteristics</td><td>Antivirus, XProtect, HIDS, AMP</td></tr>
+          <tr><td>Heuristics-based</td><td>Recognizes general features shared by malware types</td><td>Antimalware suites, HIPS</td></tr>
+          <tr><td>Behavior-based</td><td>Analyzes suspicious behavior / deviations from baseline</td><td>HIPS, EDR, Sandboxing (Cuckoo, ANY.RUN), AMP</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Apple Security Stack</h3>
+      <div class="tag-grid">
+        <span class="badge">XProtect (signatures)</span>
+        <span class="badge">MRT (Malware Removal)</span>
+        <span class="badge">Gatekeeper (notarized SW)</span>
+        <span class="badge">FileVault (encryption)</span>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         LECTURES 5–7
+         ═══════════════════════════════════════════════════════════ -->
+
+    <!-- 8. Cryptography Fundamentals -->
+    <section id="crypto" class="card">
+      <h2>8. Cryptography Fundamentals</h2>
+
+      <h3>Symmetric vs. Asymmetric Encryption</h3>
+      <table class="summary-table">
+        <thead><tr><th>Feature</th><th>Symmetric</th><th>Asymmetric</th></tr></thead>
+        <tbody>
+          <tr><td>Keys</td><td>Single pre-shared key</td><td>Public + Private key pair</td></tr>
+          <tr><td>Key Lengths</td><td>40–256 bits (128-bit min)</td><td>512–4096 bits (2048-bit min)</td></tr>
+          <tr><td>Speed</td><td>Very fast (substitution/permutation)</td><td>Substantially slower (modular exponentiation)</td></tr>
+          <tr><td>Use Cases</td><td>VPN traffic, bulk data encryption</td><td>HTTPS handshake, digital signatures, key exchange</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Symmetric Algorithms</h3>
+      <table class="summary-table">
+        <thead><tr><th>Algorithm</th><th>Type</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>DES</td><td>Block (64-bit)</td><td style="color:var(--red)">Insecure — do not use</td></tr>
+          <tr><td>3DES</td><td>Block</td><td style="color:var(--orange)">Legacy — retired 2023</td></tr>
+          <tr><td>AES</td><td>Block (128/192/256-bit)</td><td style="color:var(--green)">Gold standard ✓</td></tr>
+          <tr><td>SEAL</td><td>Stream (160-bit)</td><td>Software-optimized, low CPU</td></tr>
+          <tr><td>RC4</td><td>Stream</td><td style="color:var(--red)">Insecure — decommission</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Asymmetric Algorithms</h3>
+      <table class="summary-table">
+        <thead><tr><th>Algorithm</th><th>Basis / Use</th></tr></thead>
+        <tbody>
+          <tr><td>RSA</td><td>Factoring large primes; encryption &amp; signatures</td></tr>
+          <tr><td>Diffie-Hellman (DH)</td><td>Generates shared secret without prior communication (discrete logarithms)</td></tr>
+          <tr><td>DSS / DSA</td><td>Digital signature standards (ElGamal-based)</td></tr>
+          <tr><td>ECC / ECDSA</td><td>Elliptic Curve — same security, much smaller keys</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Cryptographic Formulas</h3>
+      <ul class="summary-list">
+        <li><strong>Confidentiality:</strong> Public Key (Encrypt) + Private Key (Decrypt) = Confidentiality</li>
+        <li><strong>Authentication:</strong> Private Key (Encrypt) + Public Key (Decrypt) = Authentication</li>
+      </ul>
+
+      <h3>Diffie-Hellman Groups</h3>
+      <div class="tag-grid">
+        <span class="badge">Group 1: 768-bit</span>
+        <span class="badge">Group 2: 1024-bit</span>
+        <span class="badge">Group 5: 1536-bit</span>
+        <span class="badge">Group 14: 2048-bit</span>
+        <span class="badge">Group 15: 3072-bit</span>
+        <span class="badge">Group 16: 4096-bit</span>
+      </div>
+    </section>
+
+    <!-- 9. Data Obfuscation & Steganography -->
+    <section id="obfuscation" class="card">
+      <h2>9. Data Obfuscation &amp; Steganography</h2>
+
+      <h3>Data Masking Methodologies</h3>
+      <table class="summary-table">
+        <thead><tr><th>Method</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td>Substitution</td><td>Replaces data with authentic-looking fake values</td></tr>
+          <tr><td>Shuffling</td><td>Randomizes values within a column (preserves distribution)</td></tr>
+          <tr><td>Nulling Out</td><td>Replaces field with a null value entirely</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Steganography — LSB Embedding</h3>
+      <ul class="summary-list">
+        <li>Hides secret message within a carrier file (Cover-text) using a Stego-key</li>
+        <li><strong>LSB (Least Significant Bit):</strong> In a 24-bit color system (8 bits × RGB), modifying the LSB of each color byte stores <strong>3 bits per pixel</strong> without visible change</li>
+        <li><strong>Social Steganography:</strong> Hiding info in plain sight (misspellings, cultural references) — bypasses state-level censorship</li>
+      </ul>
+
+      <h3>Steganalysis (Detection)</h3>
+      <div class="tag-grid">
+        <span class="badge">Pattern Discovery (visual)</span>
+        <span class="badge">Disk Analysis (unused clusters)</span>
+        <span class="badge">Packet Filtering (header signatures)</span>
+      </div>
+    </section>
+
+    <!-- 10. Hashing & Data Integrity -->
+    <section id="hashing" class="card">
+      <h2>10. Hashing &amp; Data Integrity</h2>
+
+      <h3>Cryptographic Hash Properties</h3>
+      <ul class="summary-list">
+        <li><strong>Fixed Output</strong> — Consistent digest length regardless of input size</li>
+        <li><strong>Easy to Compute</strong> — Efficiently processed for any input</li>
+        <li><strong>One-Way</strong> — Infeasible to reverse (critical for password security: store hash, never plaintext)</li>
+        <li><strong>Collision-Free</strong> — Two different inputs must produce different hashes</li>
+      </ul>
+
+      <h3>Algorithm Comparison</h3>
+      <table class="summary-table">
+        <thead><tr><th>Algorithm</th><th>Digest</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>MD5</td><td>128-bit</td><td style="color:var(--red)">Insecure — collision vulnerable</td></tr>
+          <tr><td>SHA-1</td><td>160-bit</td><td style="color:var(--orange)">Legacy — known flaws</td></tr>
+          <tr><td>SHA-2</td><td>224/256/384/512</td><td style="color:var(--green)">Current standard (SHA-256+ mandatory)</td></tr>
+          <tr><td>SHA-3</td><td>Variable</td><td>Next-generation alternative</td></tr>
+        </tbody>
+      </table>
+
+      <h3>HMAC (Hash-based Message Authentication Code)</h3>
+      <p>Combines a hash function with a secret key for <strong>integrity + origin authentication</strong>.</p>
+      <ol class="summary-list">
+        <li>R1 calculates hash of message + secret key</li>
+        <li>R1 attaches hash and transmits to R2</li>
+        <li>R2 recalculates hash with its copy of the secret key</li>
+        <li>R2 compares — accepts only if hashes match exactly</li>
+      </ol>
+
+      <p style="margin-top:8px"><strong>Key Stretching:</strong> Makes password guessing computationally expensive, neutralizing high-speed cracking hardware.</p>
+    </section>
+
+    <!-- 11. PKI & Digital Signatures -->
+    <section id="pki" class="card">
+      <h2>11. PKI &amp; Digital Signatures</h2>
+
+      <h3>Digital Signature Properties</h3>
+      <div class="tag-grid">
+        <span class="badge">Authentic (proves signer identity)</span>
+        <span class="badge">Unalterable (no post-sign changes)</span>
+        <span class="badge">Not Reusable (tied to document)</span>
+        <span class="badge">Non-Repudiated (legal proof)</span>
+      </div>
+
+      <h3>Verification Process</h3>
+      <ol class="summary-list">
+        <li><strong>Accept Data</strong> — Receiver obtains document + sender's Public Key</li>
+        <li><strong>Decrypt Signature</strong> — Public Key reveals original hash</li>
+        <li><strong>Compare Hashes</strong> — Local hash of received document vs. decrypted hash → match = authentic</li>
+      </ol>
+
+      <h3>Digital Certificates</h3>
+      <p>"Electronic passports" issued by a <strong>Certificate Authority (CA)</strong> containing the owner's public key.</p>
+
+      <h3>Enterprise PKI Use Cases</h3>
+      <div class="tag-grid">
+        <span class="badge">SSL/TLS (peer auth)</span>
+        <span class="badge">IPsec VPNs / HTTPS</span>
+        <span class="badge">802.1x Network Access</span>
+        <span class="badge">S/MIME (secure email)</span>
+        <span class="badge">Code Signing</span>
+        <span class="badge">Smart Card 2FA</span>
+      </div>
+    </section>
+
+    <!-- 12. Virtualization & Cloud Security -->
+    <section id="cloud" class="card">
+      <h2>12. Virtualization &amp; Cloud Security</h2>
+
+      <h3>Virtualization Concepts</h3>
+      <table class="summary-table">
+        <thead><tr><th>Concept</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td>Type 1 Hypervisor</td><td>Runs directly on hardware (bare-metal)</td></tr>
+          <tr><td>Type 2 Hypervisor</td><td>Runs as application on host OS</td></tr>
+          <tr><td>Containers (Docker)</td><td>OS-level emulation; app + dependencies only. Orchestrated via Kubernetes</td></tr>
+          <tr><td>VDI</td><td>Centralized desktops on server; requires high availability + storage</td></tr>
+          <tr><td>Fog Computing</td><td>Processes data at LAN gateway</td></tr>
+          <tr><td>Edge Computing</td><td>Processes data on device/sensor itself</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Cloud Service Models (XaaS)</h3>
+      <table class="summary-table">
+        <thead><tr><th>Model</th><th>Access Level</th><th>Control</th></tr></thead>
+        <tbody>
+          <tr><td>SaaS</td><td>Application access</td><td>CSP manages full stack</td></tr>
+          <tr><td>PaaS</td><td>Dev tools access</td><td>Shared control</td></tr>
+          <tr><td>IaaS</td><td>Infrastructure access</td><td>Maximum client control</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Shared Responsibility Model</h3>
+      <table class="summary-table">
+        <thead><tr><th>Responsibility</th><th>On-Premise</th><th>IaaS</th><th>PaaS</th><th>SaaS</th></tr></thead>
+        <tbody>
+          <tr><td>Data</td><td>Client</td><td>Client</td><td>Client</td><td>Client</td></tr>
+          <tr><td>Endpoints</td><td>Client</td><td>Client</td><td>Client</td><td>Shared</td></tr>
+          <tr><td>Identity</td><td>Client</td><td>Client</td><td>Shared</td><td>Shared</td></tr>
+          <tr><td>Application</td><td>Client</td><td>Client</td><td>Shared</td><td>CSP</td></tr>
+          <tr><td>Network Control</td><td>Client</td><td>Client</td><td>Shared</td><td>CSP</td></tr>
+          <tr><td>Operating System</td><td>Client</td><td>Client</td><td>CSP</td><td>CSP</td></tr>
+          <tr><td>Physical Infra</td><td>Client</td><td>CSP</td><td>CSP</td><td>CSP</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Top Cloud Threats</h3>
+      <div class="tag-grid">
+        <span class="badge" style="border-color:var(--red);color:var(--red)">Data Breaches</span>
+        <span class="badge" style="border-color:var(--red);color:var(--red)">Misconfiguration</span>
+        <span class="badge" style="border-color:var(--red);color:var(--red)">Hijacked Accounts</span>
+        <span class="badge" style="border-color:var(--red);color:var(--red)">Insecure APIs</span>
+      </div>
+
+      <h3>Cloud Hardening</h3>
+      <ul class="summary-list">
+        <li><strong>Microsegmentation</strong> — Software-defined isolation of granular workflows without hardware costs</li>
+        <li><strong>Input Validation</strong> — Size, Format, Consistency, Range, Check Digits</li>
+        <li><strong>Normalization</strong> — Simplifies input strings to identify malicious patterns</li>
+        <li><strong>Stored Procedures</strong> — Precompiled SQL; reduces traffic, prevents injection</li>
+        <li><strong>VM Hardening</strong> — Disable unused ports, deactivate default accounts, enforce least privilege, use host-based firewalls/IPS</li>
+        <li><strong>VM Sprawl</strong> — Unmanaged VMs become unmonitored attack vectors; enforce logging, monitoring, auditing</li>
+      </ul>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         LECTURES 8–10
+         ═══════════════════════════════════════════════════════════ -->
+
+    <!-- 13. Security Assessments & Vulnerability Scanning -->
+    <section id="assessment" class="card">
+      <h2>13. Security Assessments &amp; Vulnerability Scanning</h2>
+
+      <h3>Scanner Categories</h3>
+      <table class="summary-table">
+        <thead><tr><th>Category</th><th>Description</th><th>Trade-off</th></tr></thead>
+        <tbody>
+          <tr><td>Credentialed</td><td>Uses admin credentials for deep system access</td><td style="color:var(--green)">Highest accuracy; fewer false positives/negatives</td></tr>
+          <tr><td>Non-Credentialed</td><td>External unauthenticated perspective</td><td>Shows what a remote adversary sees</td></tr>
+          <tr><td>Intrusive</td><td>Actively exploits vulnerabilities</td><td style="color:var(--red)">Risk of service disruption; controlled environments only</td></tr>
+          <tr><td>Non-Intrusive</td><td>Identifies without exploitation</td><td style="color:var(--green)">Safe for production; provides baseline</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Scanner Types</h3>
+      <div class="tag-grid">
+        <span class="badge">Network Scanners (open ports, network-level)</span>
+        <span class="badge">Application Scanners (source code / static)</span>
+        <span class="badge">Web App Scanners (web service interfaces)</span>
+      </div>
+      <p style="margin-top:8px;color:var(--text-secondary);font-size:13px"><em>Industry tools: Nessus, Retina, Core Impact, GFI LanGuard</em></p>
+
+      <h3>SIEM vs. SOAR</h3>
+      <table class="summary-table">
+        <thead><tr><th>System</th><th>Function</th><th>Key Capability</th></tr></thead>
+        <tbody>
+          <tr><td>SIEM</td><td>Aggregates &amp; correlates logs from disparate systems</td><td>Threat identification, compliance reporting, forensic data</td></tr>
+          <tr><td>SOAR</td><td>Orchestrates automated response workflows</td><td>Remediates low-level events without human intervention</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Strategic Goals of SIEM</h3>
+      <div class="tag-grid">
+        <span class="badge">Threat Identification</span>
+        <span class="badge">Activity Monitoring</span>
+        <span class="badge">Compliance Reporting</span>
+        <span class="badge">Incident Support</span>
+        <span class="badge">Log Correlation</span>
+        <span class="badge">Long-term Retention</span>
+      </div>
+    </section>
+
+    <!-- 14. Network Testing & Threat Intelligence -->
+    <section id="testing" class="card">
+      <h2>14. Network Testing &amp; Threat Intelligence</h2>
+
+      <h3>Reconnaissance Types</h3>
+      <table class="summary-table">
+        <thead><tr><th>Type</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td>Passive</td><td>Public sources (OSINT) — social media, leaked data; no direct interaction</td></tr>
+          <tr><td>Active</td><td>Direct interaction with target — port scanners, ping sweeps</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Security Testing Suite</h3>
+      <div class="tag-grid">
+        <span class="badge">Penetration Testing</span>
+        <span class="badge">Network Scanning</span>
+        <span class="badge">Vulnerability Scanning</span>
+        <span class="badge">Password Cracking</span>
+        <span class="badge">Log Review</span>
+        <span class="badge">Integrity Checkers</span>
+        <span class="badge">Virus Detection</span>
+      </div>
+
+      <h3>Penetration Testing Phases</h3>
+      <ol class="summary-list">
+        <li><strong>Planning</strong> — Rules of Engagement</li>
+        <li><strong>Discovery</strong> — Reconnaissance</li>
+        <li><strong>Attack</strong> — Exploitation and lateral movement</li>
+        <li><strong>Reporting</strong> — Documentation of results</li>
+      </ol>
+
+      <h3>Team-Based Exercise Model</h3>
+      <table class="summary-table">
+        <thead><tr><th>Team</th><th>Role</th></tr></thead>
+        <tbody>
+          <tr><td style="color:var(--red)">Red Team</td><td>Attackers — penetrate the system unnoticed</td></tr>
+          <tr><td style="color:#4aa8ff">Blue Team</td><td>Defenders — detect and thwart Red Team</td></tr>
+          <tr><td>White Team</td><td>Neutral referees — set rules, oversee compliance</td></tr>
+          <tr><td style="color:#c084fc">Purple Team</td><td>Collaborative — Red + Blue share TTP knowledge for maximum hardening</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Threat Intelligence Standards</h3>
+      <table class="summary-table">
+        <thead><tr><th>Standard</th><th>Function</th></tr></thead>
+        <tbody>
+          <tr><td>STIX</td><td>Structured Threat Information Expression — specifications for exchanging CTI</td></tr>
+          <tr><td>TAXII</td><td>Application layer protocol for communicating CTI over HTTPS</td></tr>
+          <tr><td>CybOX</td><td>Standardized schemas for characterizing events and network properties</td></tr>
+          <tr><td>MISP</td><td>Open-source platform for sharing Indicators of Compromise (IOCs)</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 15. CVSS, Risk Management & Profiling -->
+    <section id="risk" class="card">
+      <h2>15. CVSS, Risk Management &amp; Profiling</h2>
+
+      <h3>Network Profiling Metrics</h3>
+      <p>Architects use <strong>Sliding Window Anomaly Detection</strong> to maintain an accurate baseline. Four critical metrics:</p>
+      <div class="tag-grid">
+        <span class="badge">Session Duration</span>
+        <span class="badge">Total Throughput</span>
+        <span class="badge">Ports Used</span>
+        <span class="badge">Critical Asset Address Space</span>
+      </div>
+
+      <h3>CVSS (Common Vulnerability Scoring System)</h3>
+      <table class="summary-table">
+        <thead><tr><th>Metric Group</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td>Base</td><td>Intrinsic qualities — constant over time</td></tr>
+          <tr><td>Temporal</td><td>Accounts for exploit availability, patches</td></tr>
+          <tr><td>Environmental</td><td>Adjusted based on specific organizational infrastructure</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Risk Management</h3>
+      <p><strong>Risk = Threat × Vulnerability</strong> — systematic identification, calculation, and control implementation.</p>
+
+      <h3>NIST BCP Best Practices (8 Steps)</h3>
+      <ol class="summary-list">
+        <li>Develop Policy Statement</li>
+        <li>Conduct Business Impact Analysis (BIA)</li>
+        <li>Calculate Risk</li>
+        <li>Identify Preventative Controls</li>
+        <li>Develop Recovery Strategies</li>
+        <li>Develop Contingency Plan</li>
+        <li>Test the Plan</li>
+        <li>Maintain the Plan</li>
+      </ol>
+    </section>
+
+    <!-- 16. Digital Forensics & Evidence Handling -->
+    <section id="forensics" class="card">
+      <h2>16. Digital Forensics &amp; Evidence Handling</h2>
+
+      <h3>The Forensic Process (NIST SP 800-86)</h3>
+      <table class="summary-table">
+        <thead><tr><th>Phase</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td>Collection</td><td>Identifying and acquiring data; no data lost or damaged</td></tr>
+          <tr><td>Examination</td><td>Extracting relevant info (may include decryption/decompression)</td></tr>
+          <tr><td>Analysis</td><td>Drawing conclusions — correlating people, places, times, events</td></tr>
+          <tr><td>Reporting</td><td>Presenting findings as an <em>impartial observer</em>; include limitations &amp; alternative explanations</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Evidence Classification</h3>
+      <table class="summary-table">
+        <thead><tr><th>Type</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td>Direct</td><td>Indisputably in accused's possession / eyewitness</td></tr>
+          <tr><td>Best</td><td>Original, unaltered state (e.g., original disk image)</td></tr>
+          <tr><td>Corroborating</td><td>Supports an assertion derived from best evidence</td></tr>
+          <tr><td>Indirect</td><td>Circumstantial — establishes a hypothesis</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Order of Volatility (RFC 3227) — Most → Least Volatile</h3>
+      <ol class="summary-list">
+        <li>Memory registers, caches</li>
+        <li>Routing tables, ARP caches, process tables, kernel stats, RAM</li>
+        <li>Temporary file systems</li>
+        <li>Non-volatile media (fixed/removable disks)</li>
+        <li>Remote logging/monitoring data</li>
+        <li>Physical topologies</li>
+        <li>Archival media (backups/tapes)</li>
+      </ol>
+
+      <h3>Chain of Custody</h3>
+      <p>Must record: <strong>Who</strong> collected it, <strong>When/Where</strong> handled, <strong>Who</strong> had primary responsibility, <strong>Who</strong> had physical access.</p>
+    </section>
+
+    <!-- 17. Intrusion Analysis Models -->
+    <section id="intrusion" class="card">
+      <h2>17. Intrusion Analysis Models</h2>
+
+      <h3>Cyber Kill Chain (Lockheed Martin)</h3>
+      <table class="summary-table">
+        <thead><tr><th>Phase</th><th>Action</th><th>Defense</th></tr></thead>
+        <tbody>
+          <tr><td>1. Reconnaissance</td><td>Researching targets</td><td>Playbooks for detecting recon behavior</td></tr>
+          <tr><td>2. Weaponization</td><td>Pairing malware with backdoor</td><td>Full malware analysis &amp; IDS signatures</td></tr>
+          <tr><td>3. Delivery</td><td>Transmitting weapon (email, USB)</td><td>Analyzing infrastructure delivery paths</td></tr>
+          <tr><td>4. Exploitation</td><td>Triggering the code</td><td>Endpoint hardening &amp; user awareness</td></tr>
+          <tr><td>5. Installation</td><td>Establishing backdoor</td><td>HIPS alerting on abnormal file creations</td></tr>
+          <tr><td>6. C2 (Command &amp; Control)</td><td>Outside server manipulation</td><td>Blocking C2 protocols &amp; suspect DNS</td></tr>
+          <tr><td>7. Actions on Objectives</td><td>Achieving goal (theft/destruction)</td><td>Forensic triage &amp; damage assessment</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:8px;color:var(--text-secondary);font-size:13px"><em>Key Insight: Stopping an attack at Step 1 is far more cost-effective than remediating at Step 7.</em></p>
+
+      <h3>Diamond Model of Intrusion Analysis</h3>
+      <p>Represents an event as a relationship between four core features:</p>
+      <div class="tag-grid">
+        <span class="badge">Adversary</span>
+        <span class="badge">Capability</span>
+        <span class="badge">Infrastructure</span>
+        <span class="badge">Victim</span>
+      </div>
+      <p style="margin-top:8px"><strong>Pivoting:</strong> Victim's malware (Capability) → CnC domains (Infrastructure) → IP addresses → Adversary → further Victims via firewall logs.</p>
+
+      <h3>MITRE ATT&amp;CK</h3>
+      <p>Global knowledge base for mapping real-world Tactics, Techniques, and Procedures (TTPs).</p>
+    </section>
+
+    <!-- 18. Incident Response & Business Continuity -->
+    <section id="ir" class="card">
+      <h2>18. Incident Response &amp; Business Continuity</h2>
+
+      <h3>CSIRC Governance</h3>
+      <ul class="summary-list">
+        <li><strong>Policies</strong> — High-level organizational commitment</li>
+        <li><strong>Plans</strong> — Mission and strategy</li>
+        <li><strong>Procedures / SOPs</strong> — Step-by-step instructions to minimize error under stress</li>
+      </ul>
+
+      <h3>NIST Incident Response Life Cycle</h3>
+      <table class="summary-table">
+        <thead><tr><th>Phase</th><th>Key Activities</th></tr></thead>
+        <tbody>
+          <tr><td>1. Preparation</td><td>Training, jump kits, risk assessments</td></tr>
+          <tr><td>2. Detection &amp; Analysis</td><td>Distinguish <strong>Precursors</strong> (attack <em>might</em> happen) from <strong>Indicators</strong> (attack <em>is</em> happening)</td></tr>
+          <tr><td>3. Containment, Eradication &amp; Recovery</td><td>Choose strategies carefully (avoid triggering kill switches)</td></tr>
+          <tr><td>4. Post-Incident Activity</td><td>"Lessons Learned" meetings to drive hardening</td></tr>
+        </tbody>
+      </table>
+
+      <h3>BIA Metrics (Business Impact Analysis)</h3>
+      <table class="summary-table">
+        <thead><tr><th>Metric</th><th>Definition</th></tr></thead>
+        <tbody>
+          <tr><td>RTO</td><td><strong>Recovery Time Objective</strong> — Maximum tolerable downtime</td></tr>
+          <tr><td>RPO</td><td><strong>Recovery Point Objective</strong> — Maximum tolerable data loss</td></tr>
+          <tr><td>MTTR</td><td><strong>Mean Time to Repair</strong> — Average time to restore a failed component</td></tr>
+          <tr><td>MTBF</td><td><strong>Mean Time Between Failures</strong> — Average time between failures (reliability)</td></tr>
+        </tbody>
+      </table>
+
+      <h3>CMMC Maturity for Incident Response</h3>
+      <table class="summary-table">
+        <thead><tr><th>Level</th><th>Requirement</th></tr></thead>
+        <tbody>
+          <tr><td>Level 2</td><td>Establish plan (NIST process); detect, report, prioritize events</td></tr>
+          <tr><td>Level 3</td><td>Document &amp; report to stakeholders; test response capability</td></tr>
+          <tr><td>Level 4</td><td>Utilize TTP knowledge; establish 24/7 SOC</td></tr>
+          <tr><td>Level 5</td><td>Systematic forensics; automated real-time response to known patterns</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Exercise Types</h3>
+      <div class="tag-grid">
+        <span class="badge">Tabletop (discussion-based)</span>
+        <span class="badge">Functional (test specific components)</span>
+        <span class="badge">Operational (full-scale simulation, may interrupt services)</span>
+      </div>
+    </section>
+
+
+  </main>
+
+  <button class="go-top" id="go-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+  <script>
+    (function() {
+      const gt = document.getElementById('go-top');
+      if (gt) window.addEventListener('scroll', () => {
+        gt.classList.toggle('visible', window.scrollY > 300);
+      });
+    })();
+  </script>
+  <script src="js/particles.js"></script>
+</body>
+</html>

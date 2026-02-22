@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Command Reference — ISF Exam Preparation</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="topbar">
+    <a href="index.html" class="topbar-brand">ISF Prep</a>
+    <button class="burger" id="burger" aria-label="Menu" onclick="var l=document.querySelector('.topbar-links');l.classList.toggle('open');this.textContent=l.classList.contains('open')?'\u2715':'\u2630'">☰</button>
+    <div class="topbar-links">
+      <a href="index.html">Home</a>
+      <a href="quiz-setup.html">Quiz</a>
+      <a href="flashcards.html">Flashcards</a>
+      <a href="lectures.html">Lectures</a>
+      <a href="summary.html">Summary</a>
+      <a href="commands.html" class="active">Commands</a>
+      <a href="cli.html">CLI Sim</a>
+    </div>
+  </nav>
+
+  <main class="container fade-in">
+    <h1>Command-Line Reference</h1>
+    <p class="notice">Command syntax may vary across environments and OS versions — always verify against your target system and official course materials.</p>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         TABLE OF CONTENTS
+         ═══════════════════════════════════════════════════════════ -->
+    <div class="card">
+      <h3>Contents</h3>
+      <p style="margin-bottom:6px;color:var(--text-secondary);font-size:13px"><em>Reconnaissance &amp; Diagnostics</em></p>
+      <ol class="summary-toc">
+        <li><a href="#recon">Network Reconnaissance &amp; Port Auditing</a></li>
+        <li><a href="#net-diag">Network Diagnostics &amp; Troubleshooting</a></li>
+        <li><a href="#traffic">Traffic Capture &amp; Packet Analysis</a></li>
+      </ol>
+      <p style="margin-bottom:6px;color:var(--text-secondary);font-size:13px"><em>Linux Administration &amp; Hardening</em></p>
+      <ol class="summary-toc" start="4">
+        <li><a href="#linux-ops">Linux System &amp; File Operations</a></li>
+        <li><a href="#forensics">Linux Forensics &amp; Access Logging</a></li>
+        <li><a href="#firewalls">Linux Host-Based Firewalls &amp; Access Control</a></li>
+        <li><a href="#process">Process &amp; Service Management</a></li>
+      </ol>
+      <p style="margin-bottom:6px;color:var(--text-secondary);font-size:13px"><em>Infrastructure &amp; Network Devices</em></p>
+      <ol class="summary-toc" start="8">
+        <li><a href="#cisco">Cisco IOS Configuration</a></li>
+        <li><a href="#cisco-sec">Cisco Security &amp; ACLs</a></li>
+      </ol>
+      <p style="margin-bottom:6px;color:var(--text-secondary);font-size:13px"><em>Cryptography &amp; Data Protection</em></p>
+      <ol class="summary-toc" start="10">
+        <li><a href="#crypto-cli">Cryptography &amp; Key Management (CLI)</a></li>
+        <li><a href="#stego">Steganography (steghide)</a></li>
+        <li><a href="#encryption">Encryption &amp; Boot Integrity Tools</a></li>
+      </ol>
+      <p style="margin-bottom:6px;color:var(--text-secondary);font-size:13px"><em>Enterprise Defence</em></p>
+      <ol class="summary-toc" start="13">
+        <li><a href="#appliances">Enterprise Security Appliances</a></li>
+        <li><a href="#shared">Shared Responsibility Matrix (PaaS)</a></li>
+      </ol>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         1. NETWORK RECONNAISSANCE & PORT AUDITING
+         ═══════════════════════════════════════════════════════════ -->
+    <section id="recon" class="card">
+      <h2>1. Network Reconnaissance &amp; Port Auditing</h2>
+      <p>Port scanning maps the <strong>attack surface</strong> — the total sum of vulnerabilities accessible to a threat actor. Identifying open ports is the first step in any vulnerability assessment.</p>
+
+      <h3>nmap — The Network Mapper</h3>
+      <table class="summary-table">
+        <thead><tr><th>Command</th><th>Purpose</th><th>Key Notes</th></tr></thead>
+        <tbody>
+          <tr><td><code>nmap &lt;target&gt;</code></td><td>Basic TCP scan — maps the primary attack surface</td><td>Default: scans 1,000 most common TCP ports</td></tr>
+          <tr><td><code>sudo nmap -sU &lt;target&gt;</code></td><td>UDP port audit — finds overlooked services</td><td><code>sudo</code> is mandatory for raw socket access</td></tr>
+          <tr><td><code>nmap -A &lt;target&gt;</code></td><td>Aggressive scan — OS detection, versioning, script scanning, hostkey extraction</td><td>Extracts SSH hostkey fingerprints for server tracking</td></tr>
+          <tr><td><code>nmap -sV &lt;target&gt;</code></td><td>Service version detection</td><td>Identifies software versions for CVE lookups</td></tr>
+          <tr><td><code>nmap -sS &lt;target&gt;</code></td><td>SYN (stealth) scan — half-open connections</td><td>Faster and less likely to be logged than full TCP connect</td></tr>
+          <tr><td><code>nmap -p 1-65535 &lt;target&gt;</code></td><td>Full port range scan</td><td>Scans all 65,535 ports instead of default 1,000</td></tr>
+          <tr><td><code>nmap --script vuln &lt;target&gt;</code></td><td>Run vulnerability detection scripts</td><td>Uses NSE (Nmap Scripting Engine) vulnerability category</td></tr>
+          <tr><td><code>nmap --script ssl-enum-ciphers -p 443 &lt;target&gt;</code></td><td>Enumerate TLS/SSL ciphers on a port</td><td>Identifies weak cipher suites that need remediation</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Common Port Audit Targets</h3>
+      <table class="summary-table">
+        <thead><tr><th>Port</th><th>Service</th><th>Risk Assessment</th></tr></thead>
+        <tbody>
+          <tr><td>21</td><td>FTP</td><td>High — plaintext credentials; vulnerable to brute-force &amp; MITM</td></tr>
+          <tr><td>22</td><td>SSH</td><td>Low — encrypted, but verify key strength and access controls</td></tr>
+          <tr><td>23</td><td>Telnet</td><td>Critical — all data transmitted unencrypted; replace with SSH</td></tr>
+          <tr><td>80 / 443</td><td>HTTP / HTTPS</td><td>Verify TLS version; check for HTTP-only services</td></tr>
+          <tr><td>123</td><td>NTP (UDP)</td><td>Medium — can be weaponised for reflection-based DDoS</td></tr>
+          <tr><td>631</td><td>IPP</td><td>Medium — susceptible to metadata leakage and DoS</td></tr>
+          <tr><td>3389</td><td>RDP</td><td>High — common brute-force target; enforce NLA and MFA</td></tr>
+          <tr><td>5353</td><td>ZeroConf (UDP)</td><td>Medium — leveraged for reflection-based DDoS attacks</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         2. NETWORK DIAGNOSTICS & TROUBLESHOOTING
+         ═══════════════════════════════════════════════════════════ -->
+    <section id="net-diag" class="card">
+      <h2>2. Network Diagnostics &amp; Troubleshooting</h2>
+      <p>Fundamental utilities for verifying connectivity, resolving names, and detecting anomalies such as rogue DNS assignments or ARP poisoning.</p>
+      <table class="summary-table">
+        <thead><tr><th>Command</th><th>Purpose</th><th>Security Use-Case</th></tr></thead>
+        <tbody>
+          <tr><td><code>ipconfig</code> / <code>ifconfig</code></td><td>Display TCP/IP configuration</td><td>Detect rogue DHCP or DNS assignments</td></tr>
+          <tr><td><code>ping &lt;target&gt;</code></td><td>ICMP echo — verify host availability</td><td>Map live hosts on the attack surface</td></tr>
+          <tr><td><code>arp -a</code></td><td>Display ARP table (MAC ↔ IP mappings)</td><td>Detect ARP poisoning / unauthorized devices on the LAN</td></tr>
+          <tr><td><code>tracert &lt;target&gt;</code> / <code>traceroute</code></td><td>Trace the packet path across hops</td><td>Locate interception, drop, or diversion points</td></tr>
+          <tr><td><code>nslookup &lt;domain&gt;</code> / <code>dig</code></td><td>DNS query troubleshooting</td><td>Identify C2 domain resolution patterns; detect DNS hijacking</td></tr>
+          <tr><td><code>netstat -an</code></td><td>List active connections &amp; listening ports</td><td>Detect unauthorized or persistent C2 beacons</td></tr>
+          <tr><td><code>netstat -b</code></td><td>Show the executable tied to each connection (Windows)</td><td>Identify which process opened suspicious connections</td></tr>
+          <tr><td><code>ss -tulnp</code></td><td>Modern replacement for netstat (Linux)</td><td>Faster; shows socket statistics with process info</td></tr>
+          <tr><td><code>netcat (nc)</code></td><td>Banner grabbing &amp; manual port probing</td><td>Identifies software versions for vulnerability mapping</td></tr>
+          <tr><td><code>hping3</code></td><td>Custom packet assembly &amp; OS fingerprinting</td><td>Test firewall rule effectiveness; craft specific flag combinations</td></tr>
+          <tr><td><code>curl -I &lt;url&gt;</code></td><td>Fetch HTTP response headers only</td><td>Check server headers, security policies, TLS info</td></tr>
+          <tr><td><code>wget --spider &lt;url&gt;</code></td><td>Test URL availability without downloading</td><td>Verify web service reachability in scripts</td></tr>
+          <tr><td><code>whois &lt;domain&gt;</code></td><td>Query domain registration info</td><td>OSINT — identify domain ownership and registrar</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         3. TRAFFIC CAPTURE & PACKET ANALYSIS
+         ═══════════════════════════════════════════════════════════ -->
+    <section id="traffic" class="card">
+      <h2>3. Traffic Capture &amp; Packet Analysis</h2>
+      <p>Deep packet inspection tools used for monitoring network traffic, detecting intrusions, and performing forensic analysis on captured communications.</p>
+      <table class="summary-table">
+        <thead><tr><th>Command</th><th>Purpose</th><th>Key Notes</th></tr></thead>
+        <tbody>
+          <tr><td><code>sudo tcpdump -i eth0</code></td><td>Capture live traffic on an interface</td><td>Requires root; <code>-i</code> specifies the interface</td></tr>
+          <tr><td><code>sudo tcpdump -w capture.pcap</code></td><td>Save captured packets to a file</td><td>PCAP files can be opened in Wireshark for GUI analysis</td></tr>
+          <tr><td><code>sudo tcpdump port 443</code></td><td>Filter capture by port</td><td>Focus on specific services; combine with <code>host</code> filters</td></tr>
+          <tr><td><code>sudo tcpdump -r capture.pcap</code></td><td>Read and display a saved capture file</td><td>Use <code>-X</code> flag to view hex + ASCII payload</td></tr>
+          <tr><td><code>tshark -i eth0</code></td><td>Terminal-based Wireshark — live capture</td><td>Full Wireshark dissectors available from the CLI</td></tr>
+          <tr><td><code>tshark -r file.pcap -Y "http"</code></td><td>Read PCAP and apply display filter</td><td><code>-Y</code> uses Wireshark display-filter syntax</td></tr>
+          <tr><td><code>tshark -r file.pcap -T fields -e ip.src</code></td><td>Extract specific fields from a capture</td><td>Useful for automated log parsing and scripting</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         4. LINUX SYSTEM & FILE OPERATIONS
+         ═══════════════════════════════════════════════════════════ -->
+    <section id="linux-ops" class="card">
+      <h2>4. Linux System &amp; File Operations</h2>
+      <p>Core Linux commands for file-system navigation, auditing, and establishing security baselines. Directory navigation and the ability to view hidden files are essential for identifying unauthorized configuration changes.</p>
+      <table class="summary-table">
+        <thead><tr><th>Command</th><th>Purpose</th><th>Security Context</th></tr></thead>
+        <tbody>
+          <tr><td><code>ls -a</code></td><td>List all files including hidden (dot-prefixed)</td><td>Detect hidden malicious scripts or configs</td></tr>
+          <tr><td><code>ls -la</code></td><td>Detailed listing with permissions and ownership</td><td>Audit file permissions and spot anomalies</td></tr>
+          <tr><td><code>mkdir &lt;dir&gt;</code></td><td>Create a directory</td><td>Segregate incident response data for evidence integrity</td></tr>
+          <tr><td><code>cat &lt;file&gt;</code></td><td>Display file contents</td><td>Quickly view config files, logs, or scripts</td></tr>
+          <tr><td><code>grep &lt;pattern&gt; &lt;file&gt;</code></td><td>Filter text by pattern</td><td>Isolate specific events (e.g., <code>grep "631" report.txt</code>)</td></tr>
+          <tr><td><code>find / -name "*.txt"</code></td><td>Search for files by name across the filesystem</td><td>Locate sensitive data, hidden files, or malware artefacts</td></tr>
+          <tr><td><code>find / -perm -4000</code></td><td>Find files with the SUID bit set</td><td>Identify potential privilege-escalation vectors</td></tr>
+          <tr><td><code>uname -a</code></td><td>Display kernel &amp; architecture details</td><td>Check kernel version against known exploit databases</td></tr>
+          <tr><td><code>cat /etc/os-release</code></td><td>Show OS distribution and version</td><td>Verify patch level and supported status</td></tr>
+          <tr><td><code>chmod 600 &lt;file&gt;</code></td><td>Set owner read/write only</td><td>Restrict private key permissions (<code>~/.ssh/id_rsa</code>)</td></tr>
+          <tr><td><code>chown user:group &lt;file&gt;</code></td><td>Change file ownership</td><td>Ensure correct ownership after incident remediation</td></tr>
+          <tr><td><code>cmd &gt; file.txt</code></td><td>Redirect output to a file</td><td>Document baselines: <code>uname -a &gt; baseline.txt</code></td></tr>
+          <tr><td><code>diff file1 file2</code></td><td>Compare two files line by line</td><td>Detect tampering by comparing against known baselines</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         5. LINUX FORENSICS & ACCESS LOGGING
+         ═══════════════════════════════════════════════════════════ -->
+    <section id="forensics" class="card">
+      <h2>5. Linux Forensics &amp; Access Logging</h2>
+      <p>Log management is a strategic necessity for incident response and forensic reconstruction. Tracking user entry and exit points is critical for identifying <strong>account hijacking</strong> — where attackers use compromised credentials to assume control.</p>
+      <table class="summary-table">
+        <thead><tr><th>Command</th><th>Purpose</th><th>Key Notes</th></tr></thead>
+        <tbody>
+          <tr><td><code>last -f /var/log/btmp</code></td><td>Track failed login attempts</td><td>Binary log — requires <code>last</code> for parsing; identifies brute-force patterns</td></tr>
+          <tr><td><code>last -f /var/log/wtmp</code></td><td>Track successful logins</td><td>Detect anomalous login times indicative of account hijacking</td></tr>
+          <tr><td><code>cat /var/log/auth.log</code></td><td>View authentication history including sudo escalation</td><td>Plaintext chronological log of all authentication events</td></tr>
+          <tr><td><code>journalctl -u sshd</code></td><td>View systemd journal for the SSH daemon</td><td>Filter logs by service unit for targeted analysis</td></tr>
+          <tr><td><code>tail -f /var/log/syslog</code></td><td>Live-follow system log in real time</td><td>Monitor ongoing activity during incident response</td></tr>
+          <tr><td><code>who</code> / <code>w</code></td><td>Show currently logged-in users</td><td>Detect active unauthorized sessions</td></tr>
+          <tr><td><code>lastlog</code></td><td>Show most recent login for each user</td><td>Identify dormant accounts that have been reactivated</td></tr>
+          <tr><td><code>ausearch -k &lt;key&gt;</code></td><td>Search the Linux audit log by key</td><td>Requires <code>auditd</code>; powerful for compliance auditing</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:12px;color:var(--text-secondary)"><strong>Pro-Tip:</strong> The "Human Error" threat domain — specifically firewall misconfigurations — is the primary driver of unauthorized log entries. Active prevention via host-based rules supplements monitoring.</p>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         6. LINUX HOST-BASED FIREWALLS & ACCESS CONTROL
+         ═══════════════════════════════════════════════════════════ -->
+    <section id="firewalls" class="card">
+      <h2>6. Linux Host-Based Firewalls &amp; Access Control</h2>
+      <p>In a <strong>Layered Defence</strong> strategy, host-based firewalls provide granular security that supplements the network perimeter. They prevent lateral movement so that an infected host cannot spread malware to its peers.</p>
+
+      <h3>iptables (Netfilter)</h3>
+      <table class="summary-table">
+        <thead><tr><th>Command</th><th>Purpose</th></tr></thead>
+        <tbody>
+          <tr><td><code>iptables -A INPUT -p tcp --dport 22 -j ACCEPT</code></td><td>Allow inbound SSH traffic</td></tr>
+          <tr><td><code>iptables -A INPUT -p tcp --dport 23 -j DROP</code></td><td>Silently drop all inbound Telnet traffic</td></tr>
+          <tr><td><code>iptables -A INPUT -p tcp --dport 23 -j REJECT</code></td><td>Reject and send ICMP unreachable (provides feedback)</td></tr>
+          <tr><td><code>iptables -L -n -v</code></td><td>List all rules with verbose packet/byte counters</td></tr>
+          <tr><td><code>iptables -F</code></td><td>Flush (delete) all rules — use with caution</td></tr>
+          <tr><td><code>iptables-save &gt; rules.bak</code></td><td>Export current rules to a file for backup</td></tr>
+        </tbody>
+      </table>
+
+      <h3>nftables (Modern Replacement)</h3>
+      <table class="summary-table">
+        <thead><tr><th>Command</th><th>Purpose</th></tr></thead>
+        <tbody>
+          <tr><td><code>nft add rule ip filter input tcp dport 22 accept</code></td><td>Allow inbound SSH via nftables</td></tr>
+          <tr><td><code>nft list ruleset</code></td><td>Display all active nftables rules</td></tr>
+        </tbody>
+      </table>
+
+      <h3>TCP Wrappers &amp; Distributed Firewalls</h3>
+      <table class="summary-table">
+        <thead><tr><th>Tool / File</th><th>Mechanism</th></tr></thead>
+        <tbody>
+          <tr><td><code>/etc/hosts.allow</code></td><td>Application-level allow rules (e.g., <code>sshd : 192.168.1.0/24</code>)</td></tr>
+          <tr><td><code>/etc/hosts.deny</code></td><td>Application-level deny rules; processed after <code>hosts.allow</code></td></tr>
+          <tr><td>Distributed Firewalls</td><td>Centrally managed rules pushed via Ansible / Cisco Firepower</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         7. PROCESS & SERVICE MANAGEMENT
+         ═══════════════════════════════════════════════════════════ -->
+    <section id="process" class="card">
+      <h2>7. Process &amp; Service Management</h2>
+      <p>Terminating unauthorized processes and controlling system services are core tasks for reducing the active attack surface of a hardened host.</p>
+      <table class="summary-table">
+        <thead><tr><th>Command</th><th>Purpose</th><th>Security Context</th></tr></thead>
+        <tbody>
+          <tr><td><code>ps aux</code></td><td>List all running processes with user, PID, CPU/memory usage</td><td>Identify rogue or unauthorized processes</td></tr>
+          <tr><td><code>top</code> / <code>htop</code></td><td>Real-time process monitoring</td><td>Spot abnormal CPU/memory consumption (cryptominer, malware)</td></tr>
+          <tr><td><code>sudo pkill &lt;name&gt;</code></td><td>Terminate a process by name</td><td>Kill insecure services (e.g., <code>pkill telnetd</code>)</td></tr>
+          <tr><td><code>sudo kill -9 &lt;PID&gt;</code></td><td>Force-terminate by process ID</td><td>Hard kill when a graceful stop fails</td></tr>
+          <tr><td><code>sudo systemctl stop &lt;service&gt;</code></td><td>Stop a running system service</td><td>Disable insecure services gracefully</td></tr>
+          <tr><td><code>sudo systemctl disable &lt;service&gt;</code></td><td>Prevent a service from starting at boot</td><td>Ensures removed services don't return after reboot</td></tr>
+          <tr><td><code>sudo systemctl status &lt;service&gt;</code></td><td>Check whether a service is active and its recent logs</td><td>Verify remediation actions were successful</td></tr>
+          <tr><td><code>crontab -l</code></td><td>List scheduled tasks for the current user</td><td>Detect malicious persistence mechanisms</td></tr>
+          <tr><td><code>sudo crontab -l -u &lt;user&gt;</code></td><td>List another user's scheduled tasks</td><td>Audit cron jobs planted by compromised accounts</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         8. CISCO IOS CONFIGURATION
+         ═══════════════════════════════════════════════════════════ -->
+    <section id="cisco" class="card">
+      <h2>8. Cisco IOS Configuration</h2>
+      <p>The Cisco IOS CLI is the authoritative interface for managing network infrastructure. Precise configuration of switches and routers maintains the perimeter and controls internal traffic flow.</p>
+
+      <h3>Mode Navigation</h3>
+      <table class="summary-table">
+        <thead><tr><th>Command</th><th>Purpose</th><th>Resulting Prompt</th></tr></thead>
+        <tbody>
+          <tr><td><code>enable</code></td><td>Enter Privileged EXEC mode</td><td><code>Router#</code></td></tr>
+          <tr><td><code>configure terminal</code></td><td>Enter Global Configuration mode</td><td><code>Router(config)#</code></td></tr>
+          <tr><td><code>interface GigabitEthernet 0/0</code></td><td>Enter interface configuration sub-mode</td><td><code>Router(config-if)#</code></td></tr>
+          <tr><td><code>exit</code></td><td>Return to the previous mode level</td><td>—</td></tr>
+          <tr><td><code>end</code></td><td>Return directly to Privileged EXEC</td><td><code>Router#</code></td></tr>
+        </tbody>
+      </table>
+
+      <h3>Show &amp; Verification Commands</h3>
+      <table class="summary-table">
+        <thead><tr><th>Command</th><th>Purpose</th></tr></thead>
+        <tbody>
+          <tr><td><code>show ip interface brief</code></td><td>Snapshot of all interface statuses and IP addresses</td></tr>
+          <tr><td><code>show running-config</code></td><td>Display the active configuration in RAM</td></tr>
+          <tr><td><code>show running-config | include Ethernet</code></td><td>Filter running-config to show only Ethernet lines</td></tr>
+          <tr><td><code>show vlan brief</code></td><td>Display VLAN assignments and member ports</td></tr>
+          <tr><td><code>show access-lists</code></td><td>Display all configured access control lists</td></tr>
+          <tr><td><code>show ip route</code></td><td>Display the routing table</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Interface &amp; Port Management</h3>
+      <table class="summary-table">
+        <thead><tr><th>Command</th><th>Purpose</th></tr></thead>
+        <tbody>
+          <tr><td><code>no shutdown</code></td><td>Enable (bring up) the selected interface</td></tr>
+          <tr><td><code>shutdown</code></td><td>Administratively disable an unused port — prevents rogue device access</td></tr>
+          <tr><td><code>ip address &lt;ip&gt; &lt;mask&gt;</code></td><td>Assign an IP address to the interface</td></tr>
+          <tr><td><code>vlan &lt;id&gt;</code> → <code>name &lt;label&gt;</code></td><td>Create a broadcast domain for network segmentation</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         9. CISCO SECURITY & ACLs
+         ═══════════════════════════════════════════════════════════ -->
+    <section id="cisco-sec" class="card">
+      <h2>9. Cisco Security &amp; ACLs</h2>
+      <p>Access Control Lists (ACLs) enforce traffic filtering at the infrastructure level, protecting entire segments rather than relying on individual host firewalls.</p>
+      <table class="summary-table">
+        <thead><tr><th>Command / Concept</th><th>Purpose</th><th>Key Notes</th></tr></thead>
+        <tbody>
+          <tr><td><code>access-list 101 deny udp any any eq 123</code></td><td>Block NTP traffic (anti-DDoS reflection)</td><td>Extended ACL; must be applied to an interface to take effect</td></tr>
+          <tr><td><code>access-list 101 permit ip any any</code></td><td>Implicit permit for remaining traffic</td><td>Without this, implicit <code>deny all</code> blocks everything</td></tr>
+          <tr><td><code>ip access-group 101 in</code></td><td>Apply ACL 101 inbound on an interface</td><td>Applied in interface config mode</td></tr>
+          <tr><td><code>ip route &lt;net&gt; &lt;mask&gt; &lt;next-hop&gt;</code></td><td>Static routing — predictable, authorised traffic paths</td><td>Reduces reliance on dynamic routing protocols (spoofing risk)</td></tr>
+          <tr><td><code>no ip http server</code></td><td>Disable the insecure HTTP management interface</td><td>Principle of least functionality — remove unneeded services</td></tr>
+          <tr><td><code>no ip http secure-server</code></td><td>Disable HTTPS management if web UI is not required</td><td>Reduces attack surface on infrastructure devices</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         10. CRYPTOGRAPHY & KEY MANAGEMENT (CLI)
+         ═══════════════════════════════════════════════════════════ -->
+    <section id="crypto-cli" class="card">
+      <h2>10. Cryptography &amp; Key Management (CLI)</h2>
+      <p>CLI tools for hashing, encryption, key generation, and auditing cryptographic services. These commands enforce confidentiality and integrity of data at rest and in transit.</p>
+
+      <h3>Hashing &amp; Integrity Verification</h3>
+      <table class="summary-table">
+        <thead><tr><th>Command</th><th>Purpose</th><th>Key Notes</th></tr></thead>
+        <tbody>
+          <tr><td><code>md5sum &lt;file&gt;</code></td><td>Generate an MD5 hash for integrity checking</td><td>Fast but considered weak — use SHA-256 when possible</td></tr>
+          <tr><td><code>sha256sum &lt;file&gt;</code></td><td>Generate a SHA-256 hash for file integrity</td><td>Recommended standard; detects single-character changes</td></tr>
+          <tr><td><code>sha256sum /etc/passwd</code></td><td>Hash the system password file</td><td>Compare against baseline to detect unauthorized user additions</td></tr>
+        </tbody>
+      </table>
+
+      <h3>SSH Key Management</h3>
+      <table class="summary-table">
+        <thead><tr><th>Command</th><th>Purpose</th><th>Key Notes</th></tr></thead>
+        <tbody>
+          <tr><td><code>ssh-keygen -t rsa</code></td><td>Generate RSA hostkeys for SSH authentication</td><td>Use <code>-b 4096</code> for stronger key length</td></tr>
+          <tr><td><code>ssh-keygen -t ed25519</code></td><td>Generate Ed25519 keys (modern, fast, secure)</td><td>Preferred over RSA for new deployments</td></tr>
+          <tr><td><code>chmod 600 ~/.ssh/id_rsa</code></td><td>Restrict private key to owner read/write only</td><td>SSH refuses keys with loose permissions — prevents hijacking</td></tr>
+          <tr><td><code>ssh-copy-id user@host</code></td><td>Copy public key to a remote server</td><td>Enables passwordless (key-based) authentication</td></tr>
+          <tr><td><code>ssh -i key.pem user@host</code></td><td>Connect using a specific private key file</td><td>Common with cloud instances (AWS, Azure, GCP)</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Encryption &amp; Signature Verification</h3>
+      <table class="summary-table">
+        <thead><tr><th>Command</th><th>Purpose</th><th>Key Notes</th></tr></thead>
+        <tbody>
+          <tr><td><code>gpg -c &lt;file&gt;</code></td><td>Symmetric encryption — passphrase-protected</td><td>Losing the passphrase = permanent, irrecoverable data loss</td></tr>
+          <tr><td><code>gpg --decrypt &lt;file.gpg&gt;</code></td><td>Decrypt a GPG-encrypted file</td><td>Prompts for the passphrase used during encryption</td></tr>
+          <tr><td><code>gpg --verify &lt;file.sig&gt;</code></td><td>Verify a digital signature (authenticity check)</td><td>Failed verification = potential supply-chain compromise</td></tr>
+          <tr><td><code>openssl enc -aes-256-cbc -salt -in &lt;file&gt;</code></td><td>Encrypt a file using AES-256-CBC</td><td>OpenSSL alternative to GPG for symmetric encryption</td></tr>
+          <tr><td><code>openssl s_client -connect host:port</code></td><td>Diagnostic SSL/TLS handshake — inspect certificate and ciphers</td><td>Audit APIs and web services for data-in-transit security</td></tr>
+          <tr><td><code>openssl x509 -in cert.pem -text -noout</code></td><td>Inspect an X.509 certificate's details</td><td>Check issuer, validity dates, and key algorithm</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         11. STEGANOGRAPHY (steghide)
+         ═══════════════════════════════════════════════════════════ -->
+    <section id="stego" class="card">
+      <h2>11. Steganography (steghide)</h2>
+      <p>Steganography hides the <strong>existence</strong> of data by embedding it within innocent carrier files. Unlike encryption (which makes data unreadable), steganography makes data <strong>invisible</strong>.</p>
+
+      <h3>Core Operations</h3>
+      <table class="summary-table">
+        <thead><tr><th>Command</th><th>Purpose</th><th>Key Flags</th></tr></thead>
+        <tbody>
+          <tr><td><code>steghide embed -cf image.jpg -ef secret.odt</code></td><td>Hide a file within a carrier image</td><td><code>-cf</code> Cover File · <code>-ef</code> Embed File</td></tr>
+          <tr><td><code>steghide embed -cf image.jpg -ef secret.odt -p "pass"</code></td><td>Embed with explicit passphrase</td><td>Adds encryption layer on top of concealment</td></tr>
+          <tr><td><code>steghide embed -cf image.jpg -ef secret.odt -e rijndael-256</code></td><td>Embed using a specific encryption algorithm</td><td><code>-e</code> selects algorithm (AES/Rijndael-256, Blowfish, etc.)</td></tr>
+          <tr><td><code>steghide embed -cf image.jpg -ef secret.odt -z 9</code></td><td>Embed with maximum compression</td><td><code>-z 9</code> minimises statistical footprint in the carrier</td></tr>
+          <tr><td><code>steghide info image.jpg</code></td><td>Audit — check if a file contains hidden data</td><td>Non-invasive; prompts for passphrase if protected</td></tr>
+          <tr><td><code>steghide extract -sf image.jpg</code></td><td>Extract hidden file from the stego-carrier</td><td><code>-sf</code> Stego-File (the carrier containing hidden data)</td></tr>
+          <tr><td><code>steghide extract -sf image.jpg -xf output.txt</code></td><td>Extract and save to a custom destination filename</td><td><code>-xf</code> specifies output path without overwriting existing files</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Key Concepts</h3>
+      <ul class="summary-list">
+        <li><strong>Visual change after embedding:</strong> None — the carrier remains visually indistinguishable from the original</li>
+        <li><strong>Passphrase impact:</strong> Adds cryptographic protection; even if steganography is detected, data remains unreadable</li>
+        <li><strong>Detection limitation:</strong> Simple file-size comparison is insufficient — steghide replaces "noise" bits, so size often stays identical. Statistical analysis tools are required</li>
+      </ul>
+
+      <h3>Flag Reference</h3>
+      <table class="summary-table">
+        <thead><tr><th>Flag</th><th>Meaning</th><th>Used With</th></tr></thead>
+        <tbody>
+          <tr><td><code>-cf</code></td><td>Cover File — the innocent carrier image</td><td><code>embed</code></td></tr>
+          <tr><td><code>-ef</code></td><td>Embed File — the secret file to hide</td><td><code>embed</code></td></tr>
+          <tr><td><code>-sf</code></td><td>Stego File — the carrier that already contains hidden data</td><td><code>extract</code>, <code>info</code></td></tr>
+          <tr><td><code>-xf</code></td><td>Extract to File — custom output destination</td><td><code>extract</code></td></tr>
+          <tr><td><code>-p</code></td><td>Passphrase — encrypts the hidden payload</td><td><code>embed</code>, <code>extract</code></td></tr>
+          <tr><td><code>-e</code></td><td>Encryption algorithm (e.g. rijndael-256, blowfish)</td><td><code>embed</code></td></tr>
+          <tr><td><code>-z</code></td><td>Compression level (0–9, higher = smaller footprint)</td><td><code>embed</code></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         12. ENCRYPTION & BOOT INTEGRITY TOOLS
+         ═══════════════════════════════════════════════════════════ -->
+    <section id="encryption" class="card">
+      <h2>12. Encryption &amp; Boot Integrity Tools</h2>
+      <p>Full Disk Encryption (FDE) and file-level encryption mitigate risks from physical theft. Modern systems leverage hardware-based encryption engines and secure boot protocols.</p>
+      <table class="summary-table">
+        <thead><tr><th>Tool / Technology</th><th>Purpose</th><th>Key Requirement / Feature</th></tr></thead>
+        <tbody>
+          <tr><td>Windows EFS</td><td>File-level encryption for specific files and folders</td><td>Tied to user's RSA certificate</td></tr>
+          <tr><td>BitLocker (FDE)</td><td>Full disk encryption — protects entire drive including temp files</td><td>Requires TPM chip for key storage &amp; boot integrity</td></tr>
+          <tr><td>BitLocker To Go</td><td>Encrypt removable storage (USB drives)</td><td>Password-based (no TPM chip required)</td></tr>
+          <tr><td>Apple FileVault</td><td>macOS full disk encryption</td><td>Powered by dedicated hardware AES engines</td></tr>
+          <tr><td>Apple XProtect</td><td>Native macOS antimalware</td><td>Signature-based detection for rapid alerts</td></tr>
+          <tr><td>Gatekeeper</td><td>Ensures only Apple-notarised, digitally-signed software runs</td><td>Blocks unsigned or untrusted developer code</td></tr>
+          <tr><td>Find My Mac</td><td>Location tracking, remote lock, remote erase</td><td>Mitigates data loss from physical theft</td></tr>
+          <tr><td>Secure Boot (UEFI)</td><td>Validate boot sequence — prevents rootkits at startup</td><td>Only genuine, unaltered OS software is allowed to run</td></tr>
+          <tr><td>TPM (Trusted Platform Module)</td><td>Hardware chip storing encryption keys and certificates</td><td>Required for BitLocker; verifies boot integrity</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         13. ENTERPRISE SECURITY APPLIANCES
+         ═══════════════════════════════════════════════════════════ -->
+    <section id="appliances" class="card">
+      <h2>13. Enterprise Security Appliances</h2>
+      <p>Unified Threat Management (UTM) architecture uses specialised Cisco appliances to filter malicious traffic before it reaches the endpoint, employing signature, heuristic, and behaviour-based detection.</p>
+      <table class="summary-table">
+        <thead><tr><th>Appliance</th><th>Primary Purpose</th><th>Detection Methods</th><th>Capabilities</th></tr></thead>
+        <tbody>
+          <tr><td>Cisco AMP</td><td>Advanced Malware Protection for endpoints</td><td>Signature + Heuristic + Behaviour</td><td>Continuous analysis; detects malware that morphs within 24 hrs</td></tr>
+          <tr><td>Cisco ESA</td><td>Email Security Appliance</td><td>Signature + Reputation</td><td>Filters SPAM &amp; malicious attachments before inbox delivery</td></tr>
+          <tr><td>Cisco WSA</td><td>Web Security Appliance</td><td>Blocklisting + URL Filtering</td><td>Gateway-level protection against dangerous/non-compliant sites</td></tr>
+          <tr><td>Next-Gen Firewall (NGFW)</td><td>Integrated perimeter + deep packet filtering</td><td>Anomaly + Policy-based</td><td>Combines traditional firewalling with IPS functions</td></tr>
+          <tr><td>NAC</td><td>Network Admission Control</td><td>Posture-based (compliance check)</td><td>Only compliant and authorised systems may connect to the LAN</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         14. SHARED RESPONSIBILITY MATRIX (PaaS)
+         ═══════════════════════════════════════════════════════════ -->
+    <section id="shared" class="card">
+      <h2>14. Shared Responsibility Matrix (PaaS)</h2>
+      <p>In cloud deployments, security is a <strong>shared mandate</strong>. Under the Platform as a Service model, responsibilities are divided:</p>
+      <table class="summary-table">
+        <thead><tr><th>Responsibility Domain</th><th>Responsible Party</th></tr></thead>
+        <tbody>
+          <tr><td>Data / Endpoints / Applications</td><td>Client</td></tr>
+          <tr><td>Identity Management / Network Control</td><td>Shared</td></tr>
+          <tr><td>Operating System / Physical Infrastructure</td><td>Cloud Provider</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+  </main>
+
+  <button class="go-top" id="go-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+  <script>
+    (function() {
+      const gt = document.getElementById('go-top');
+      if (gt) window.addEventListener('scroll', () => {
+        gt.classList.toggle('visible', window.scrollY > 300);
+      });
+    })();
+  </script>
+  <script src="js/particles.js"></script>
+</body>
+</html>
