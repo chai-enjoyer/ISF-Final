@@ -4066,5 +4066,165 @@ const QUIZ_DATA = [
     "correct": [0],
     "selectCount": 1,
     "acceptedAnswers": []
+  },
+  {
+    "id": 207,
+    "category": "System Hardening",
+    "difficulty": "easy",
+    "question": "What Linux command displays the manual page for any installed command?",
+    "hint": "It is often the first command new Linux users learn.",
+    "explanation": "The 'man' command (short for manual) displays comprehensive documentation including syntax, flags, and examples for any installed command. It is an essential reference tool for system administrators.",
+    "type": "single",
+    "options": ["man", "help", "info", "doc"],
+    "correct": [0],
+    "selectCount": 1,
+    "acceptedAnswers": []
+  },
+  {
+    "id": 208,
+    "category": "System Hardening",
+    "difficulty": "easy",
+    "question": "Which command prints text to the terminal and is commonly used in shell scripts for status messages and configuration writes?",
+    "hint": "It 'echoes' whatever you give it.",
+    "explanation": "The echo command outputs its arguments to standard output. In security contexts, it is frequently used to append rules to configuration files (e.g., echo 'rule' >> firewall.conf) and to produce status messages in automation scripts.",
+    "type": "input",
+    "options": [],
+    "correct": [],
+    "selectCount": 0,
+    "acceptedAnswers": ["echo", "Echo", "ECHO"]
+  },
+  {
+    "id": 209,
+    "category": "Cryptography & Data Security",
+    "difficulty": "medium",
+    "question": "Which OpenSSL sub-command is used to perform a diagnostic TLS handshake and inspect the certificate chain of a remote server?",
+    "hint": "Think of connecting as a client to the server.",
+    "explanation": "The 'openssl s_client' sub-command initiates a TLS connection to a specified host and port, displaying the full certificate chain, negotiated protocol version, and cipher suite — essential for auditing web service security.",
+    "type": "single",
+    "options": ["openssl s_client", "openssl verify", "openssl x509", "openssl connect"],
+    "correct": [0],
+    "selectCount": 1,
+    "acceptedAnswers": []
+  },
+  {
+    "id": 210,
+    "category": "Cryptography & Data Security",
+    "difficulty": "medium",
+    "question": "What does the '-salt' flag do when encrypting a file with 'openssl enc'?",
+    "hint": "It adds randomness to the encryption process.",
+    "explanation": "The -salt flag prepends random bytes to the data before encryption. This ensures that encrypting the same plaintext with the same password produces different ciphertext each time, defending against rainbow-table and pre-computation attacks.",
+    "type": "single",
+    "options": [
+      "Adds random bytes to prevent rainbow-table attacks",
+      "Increases the encryption key length",
+      "Compresses the file before encryption",
+      "Adds a digital signature to the output"
+    ],
+    "correct": [0],
+    "selectCount": 1,
+    "acceptedAnswers": []
+  },
+  {
+    "id": 211,
+    "category": "Cryptography & Data Security",
+    "difficulty": "hard",
+    "question": "Which OpenSSL command generates a 4096-bit RSA private key and saves it to a file?",
+    "hint": "Think about which sub-command generates RSA keys.",
+    "explanation": "The command 'openssl genrsa -out key.pem 4096' generates a 4096-bit RSA private key. This key serves as the foundation for TLS certificates and PKI systems. The private key file must be secured with chmod 600.",
+    "type": "single",
+    "options": [
+      "openssl genrsa -out key.pem 4096",
+      "openssl rsa -generate -bits 4096",
+      "openssl keygen -rsa -size 4096",
+      "openssl create-key -algorithm rsa -length 4096"
+    ],
+    "correct": [0],
+    "selectCount": 1,
+    "acceptedAnswers": []
+  },
+  {
+    "id": 212,
+    "category": "System Hardening",
+    "difficulty": "medium",
+    "question": "Why is it important to run 'which <command>' before executing security tools on a potentially compromised system?",
+    "hint": "Consider what an attacker might place in the PATH.",
+    "explanation": "The 'which' command shows the full filesystem path of a command. On a compromised system, attackers may place trojanised binaries earlier in the PATH variable, so running 'which' first verifies that you are executing the legitimate system binary and not a malicious replacement.",
+    "type": "single",
+    "options": [
+      "To verify the binary is the legitimate system copy, not a trojanised replacement",
+      "To check if the command requires root privileges",
+      "To see the command's version number",
+      "To determine how much disk space the binary uses"
+    ],
+    "correct": [0],
+    "selectCount": 1,
+    "acceptedAnswers": []
+  },
+  {
+    "id": 213,
+    "category": "Digital Forensics",
+    "difficulty": "easy",
+    "question": "Which Linux command displays the history of previously executed shell commands, providing forensic evidence of user activity?",
+    "hint": "It shows what was typed in the terminal previously.",
+    "explanation": "The 'history' command displays a numbered list of previously executed commands in the current shell session. During forensic investigations, examining command history can reveal an attacker's actions, tools used, and files accessed on a compromised system.",
+    "type": "input",
+    "options": [],
+    "correct": [],
+    "selectCount": 0,
+    "acceptedAnswers": ["history", "History", "HISTORY"]
+  },
+  {
+    "id": 214,
+    "category": "System Hardening",
+    "difficulty": "medium",
+    "question": "What is the purpose of the 'tee' command in Linux?",
+    "hint": "Think of a T-shaped pipe fitting that splits flow into two directions.",
+    "explanation": "The tee command reads from standard input and writes to both standard output and one or more files simultaneously. This is invaluable during incident response — analysts can document all command output to a log file while still monitoring results in real-time on screen.",
+    "type": "single",
+    "options": [
+      "Splits output to both screen and a file simultaneously",
+      "Creates a new terminal session",
+      "Compresses files using the tar algorithm",
+      "Tests network connectivity to a remote host"
+    ],
+    "correct": [0],
+    "selectCount": 1,
+    "acceptedAnswers": []
+  },
+  {
+    "id": 215,
+    "category": "Cryptography & Data Security",
+    "difficulty": "hard",
+    "question": "Which of the following are valid uses of the 'openssl rand' command? (Select all that apply)",
+    "hint": "Think about what cryptographically secure random data can be used for.",
+    "explanation": "openssl rand generates cryptographically secure pseudo-random data using the system's CSPRNG. It can output in Base64 (-base64) or hexadecimal (-hex) format, making it suitable for generating encryption keys, API tokens, session IDs, nonces, and strong passwords.",
+    "type": "multi",
+    "options": [
+      "Generate strong encryption keys",
+      "Create cryptographically secure API tokens",
+      "Compress files with random padding",
+      "Produce session IDs and nonces"
+    ],
+    "correct": [0, 1, 3],
+    "selectCount": 3,
+    "acceptedAnswers": []
+  },
+  {
+    "id": 216,
+    "category": "System Hardening",
+    "difficulty": "medium",
+    "question": "Which command extracts only the first field (usernames) from /etc/passwd using the colon as a delimiter?",
+    "hint": "This command 'cuts' fields from structured text.",
+    "explanation": "The command 'cut -d':' -f1 /etc/passwd' uses the colon delimiter (-d':') and extracts field 1 (-f1), which contains usernames. This is essential for auditing user accounts and detecting unauthorized additions to the system.",
+    "type": "single",
+    "options": [
+      "cut -d':' -f1 /etc/passwd",
+      "grep -f1 /etc/passwd",
+      "awk /etc/passwd -field 1",
+      "sed -n 1p /etc/passwd"
+    ],
+    "correct": [0],
+    "selectCount": 1,
+    "acceptedAnswers": []
   }
 ];

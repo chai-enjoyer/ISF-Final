@@ -581,6 +581,167 @@ const cliScenarios = [
     expected: "ls -l keyboard.jpg",
     variations: ["du -h keyboard.jpg", "stat keyboard.jpg"],
     explanation: "Steghide replaces redundant noise bits rather than appending data, so file size often remains identical — simple checks are insufficient for detection."
+  },
+
+  // ── Text Processing & Utilities (Easy) ──
+  {
+    id: "E-26", difficulty: "easy", category: "Linux Operations",
+    type: "command",
+    scenario: "You need to read the manual page for the 'chmod' command to understand its options before modifying file permissions.",
+    prompt: "user@linux:~$",
+    expected: "man chmod",
+    variations: ["info chmod"],
+    explanation: "The man command displays the full manual page for any installed command — essential for understanding flags and usage before executing critical operations."
+  },
+  {
+    id: "E-27", difficulty: "easy", category: "Linux Operations",
+    type: "command",
+    scenario: "Print the text 'Scan complete' to the terminal to confirm a script has finished executing.",
+    prompt: "user@linux:~$",
+    expected: "echo \"Scan complete\"",
+    variations: ["echo 'Scan complete'", "echo Scan complete"],
+    explanation: "The echo command outputs text to stdout. It is commonly used in scripts for status messages, logging markers, and generating configuration entries."
+  },
+  {
+    id: "E-28", difficulty: "easy", category: "Linux Operations",
+    type: "command",
+    scenario: "Display the first 20 lines of a large log file /var/log/auth.log to preview authentication events.",
+    prompt: "user@linux:~$",
+    expected: "head -n 20 /var/log/auth.log",
+    variations: ["head -20 /var/log/auth.log"],
+    explanation: "The head command shows the beginning of a file. Using -n limits the output to a specific number of lines — useful for previewing large files without loading everything."
+  },
+  {
+    id: "E-29", difficulty: "easy", category: "Linux Operations",
+    type: "command",
+    scenario: "Display the last 50 lines of the system log /var/log/syslog to check recent events.",
+    prompt: "user@linux:~$",
+    expected: "tail -n 50 /var/log/syslog",
+    variations: ["tail -50 /var/log/syslog"],
+    explanation: "The tail command shows the end of a file — the most recent entries in a log. Combined with -f, it can stream live updates for real-time monitoring."
+  },
+  {
+    id: "E-30", difficulty: "easy", category: "Linux Operations",
+    type: "command",
+    scenario: "Count the total number of lines in the file access.log to establish a baseline for normal log volume.",
+    prompt: "user@linux:~$",
+    expected: "wc -l access.log",
+    variations: ["cat access.log | wc -l"],
+    explanation: "wc -l counts lines in a file. Establishing a baseline log line count helps detect anomalies — a sudden spike may indicate a brute-force attack or scanning activity."
+  },
+  {
+    id: "E-31", difficulty: "easy", category: "Linux Operations",
+    type: "command",
+    scenario: "Verify which binary will execute when you type 'nmap' to ensure it is the legitimate system copy.",
+    prompt: "user@linux:~$",
+    expected: "which nmap",
+    variations: ["whereis nmap", "type nmap"],
+    explanation: "The which command reveals the full path of a command. Attackers may place trojanised binaries earlier in PATH — always verify before trusting tool output."
+  },
+  {
+    id: "E-32", difficulty: "easy", category: "Linux Operations",
+    type: "command",
+    scenario: "View the command history of the current shell session to check what commands were previously run on this system.",
+    prompt: "user@linux:~$",
+    expected: "history",
+    variations: [],
+    explanation: "The history command shows previously executed commands. During forensic investigation, this reveals what an attacker did on a compromised system."
+  },
+
+  // ── Text Processing & Utilities (Hard) ──
+  {
+    id: "H-25", difficulty: "hard", category: "Linux Operations",
+    type: "command",
+    scenario: "Extract only the usernames (first field) from /etc/passwd using the colon delimiter for a user account audit.",
+    prompt: "user@linux:~$",
+    expected: "cut -d':' -f1 /etc/passwd",
+    variations: ["cut -d: -f1 /etc/passwd", "awk -F: '{print $1}' /etc/passwd"],
+    explanation: "The cut command extracts specific fields from structured text. /etc/passwd uses colon delimiters — field 1 is the username, which is essential for auditing accounts."
+  },
+  {
+    id: "H-26", difficulty: "hard", category: "Linux Operations",
+    type: "command",
+    scenario: "Append the text 'PermitRootLogin no' to the SSH configuration file /etc/ssh/sshd_config to disable root login.",
+    prompt: "root@linux:~#",
+    expected: "echo \"PermitRootLogin no\" >> /etc/ssh/sshd_config",
+    variations: ["echo 'PermitRootLogin no' >> /etc/ssh/sshd_config"],
+    explanation: "Using echo with >> appends text to a file without overwriting existing content. Disabling root login via SSH is a critical hardening step to prevent brute-force attacks on the root account."
+  },
+  {
+    id: "H-27", difficulty: "hard", category: "Linux Operations",
+    type: "command",
+    scenario: "Run a system update and simultaneously log all output to a file called update.log while still seeing it on screen.",
+    prompt: "root@linux:~#",
+    expected: "apt update | tee update.log",
+    variations: ["apt update 2>&1 | tee update.log"],
+    explanation: "The tee command splits output to both stdout and a file. This is invaluable during incident response — you can document actions live while still monitoring the results."
+  },
+  {
+    id: "H-28", difficulty: "hard", category: "Linux Operations",
+    type: "command",
+    scenario: "Sort the file ip-list.txt, remove duplicate entries, and save the unique IPs to unique-ips.txt.",
+    prompt: "user@linux:~$",
+    expected: "sort -u ip-list.txt > unique-ips.txt",
+    variations: ["sort ip-list.txt | uniq > unique-ips.txt"],
+    explanation: "sort -u sorts and de-duplicates in one step. This is essential for threat analysis — extracting unique attacker IPs from access logs for blocklist creation."
+  },
+
+  // ── OpenSSL & Cryptography (Easy) ──
+  {
+    id: "E-33", difficulty: "easy", category: "Cryptography",
+    type: "command",
+    scenario: "Use OpenSSL to compute the SHA-256 hash of a file called evidence.img for integrity verification.",
+    prompt: "user@linux:~$",
+    expected: "openssl dgst -sha256 evidence.img",
+    variations: ["sha256sum evidence.img"],
+    explanation: "openssl dgst computes cryptographic digests. SHA-256 is the standard for evidence integrity verification — any change to the file produces a completely different hash."
+  },
+  {
+    id: "E-34", difficulty: "easy", category: "Cryptography",
+    type: "command",
+    scenario: "Generate 32 bytes of cryptographically secure random data in Base64 encoding to create a strong encryption key.",
+    prompt: "user@linux:~$",
+    expected: "openssl rand -base64 32",
+    variations: ["openssl rand -hex 32"],
+    explanation: "openssl rand uses the system's cryptographically secure pseudo-random number generator (CSPRNG) to produce unpredictable data suitable for encryption keys, tokens, and passwords."
+  },
+
+  // ── OpenSSL & Cryptography (Hard) ──
+  {
+    id: "H-29", difficulty: "hard", category: "Cryptography",
+    type: "command",
+    scenario: "Generate a 4096-bit RSA private key and save it to server-key.pem for use in a TLS certificate.",
+    prompt: "user@linux:~$",
+    expected: "openssl genrsa -out server-key.pem 4096",
+    variations: ["openssl genrsa 4096 > server-key.pem"],
+    explanation: "openssl genrsa generates RSA key pairs. 4096-bit keys provide strong security for TLS certificates. The private key must be protected with chmod 600."
+  },
+  {
+    id: "H-30", difficulty: "hard", category: "Cryptography",
+    type: "command",
+    scenario: "Encrypt the file secrets.txt using AES-256-CBC with a salt and save the output to secrets.enc.",
+    prompt: "user@linux:~$",
+    expected: "openssl enc -aes-256-cbc -salt -in secrets.txt -out secrets.enc",
+    variations: ["openssl enc -e -aes-256-cbc -salt -in secrets.txt -out secrets.enc"],
+    explanation: "AES-256-CBC is a strong symmetric cipher. The -salt flag adds random bytes to the encryption, preventing rainbow-table attacks against the passphrase."
+  },
+  {
+    id: "H-31", difficulty: "hard", category: "Cryptography",
+    type: "command",
+    scenario: "Connect to example.com on port 443 using OpenSSL to inspect the TLS certificate chain and cipher negotiation.",
+    prompt: "user@linux:~$",
+    expected: "openssl s_client -connect example.com:443",
+    variations: ["openssl s_client -connect example.com:https"],
+    explanation: "openssl s_client performs a diagnostic TLS handshake, showing the certificate chain, protocol version, and negotiated cipher — essential for auditing web service security."
+  },
+  {
+    id: "H-32", difficulty: "hard", category: "Cryptography",
+    type: "command",
+    scenario: "Inspect the details of an X.509 certificate stored in server-cert.pem, including issuer, validity dates, and key algorithm, without outputting the encoded certificate.",
+    prompt: "user@linux:~$",
+    expected: "openssl x509 -in server-cert.pem -text -noout",
+    variations: ["openssl x509 -text -noout -in server-cert.pem"],
+    explanation: "The x509 sub-command reads certificate files. The -text flag shows human-readable details, and -noout suppresses the Base64-encoded certificate output."
   }
 ];
 

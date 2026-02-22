@@ -59,6 +59,11 @@
         <li><a href="#appliances">Enterprise Security Appliances</a></li>
         <li><a href="#shared">Shared Responsibility Matrix (PaaS)</a></li>
       </ol>
+      <p style="margin-bottom:6px;color:var(--text-secondary);font-size:13px"><em>Utilities &amp; Scripting</em></p>
+      <ol class="summary-toc" start="15">
+        <li><a href="#text-proc">Text Processing &amp; Output Control</a></li>
+        <li><a href="#openssl-ref">OpenSSL Quick Reference</a></li>
+      </ol>
     </div>
 
     <!-- ═══════════════════════════════════════════════════════════
@@ -167,6 +172,17 @@
           <tr><td><code>chown user:group &lt;file&gt;</code></td><td>Change file ownership</td><td>Ensure correct ownership after incident remediation</td></tr>
           <tr><td><code>cmd &gt; file.txt</code></td><td>Redirect output to a file</td><td>Document baselines: <code>uname -a &gt; baseline.txt</code></td></tr>
           <tr><td><code>diff file1 file2</code></td><td>Compare two files line by line</td><td>Detect tampering by comparing against known baselines</td></tr>
+          <tr><td><code>man &lt;command&gt;</code></td><td>Display the manual page for a command</td><td>Essential reference — always check before running unfamiliar commands</td></tr>
+          <tr><td><code>echo "text"</code></td><td>Print text to stdout or write to files via redirection</td><td>Useful for scripting, appending configs: <code>echo "rule" &gt;&gt; firewall.conf</code></td></tr>
+          <tr><td><code>head -n 20 &lt;file&gt;</code></td><td>Display the first N lines of a file</td><td>Preview large log files without loading the entire file</td></tr>
+          <tr><td><code>tail -n 50 &lt;file&gt;</code></td><td>Display the last N lines of a file</td><td>Monitor recent log entries: <code>tail -f /var/log/syslog</code> for real-time</td></tr>
+          <tr><td><code>wc -l &lt;file&gt;</code></td><td>Count lines in a file</td><td>Baseline log size — sudden spikes may indicate brute-force attacks</td></tr>
+          <tr><td><code>sort &lt;file&gt;</code></td><td>Sort lines alphabetically or numerically (<code>-n</code>)</td><td>Organize output for analysis: <code>sort -u</code> removes duplicates</td></tr>
+          <tr><td><code>cut -d':' -f1 /etc/passwd</code></td><td>Extract specific fields from structured text</td><td>Isolate usernames from <code>/etc/passwd</code> for user audits</td></tr>
+          <tr><td><code>tee &lt;file&gt;</code></td><td>Read stdin and write to both stdout and a file</td><td>Log command output while still viewing it: <code>cmd | tee log.txt</code></td></tr>
+          <tr><td><code>which &lt;command&gt;</code></td><td>Show the full path of a command binary</td><td>Verify you are running the legitimate binary, not a trojanised copy</td></tr>
+          <tr><td><code>alias</code></td><td>List or create command shortcuts</td><td>Attackers may alias <code>ls</code> to hide files — inspect with <code>alias</code></td></tr>
+          <tr><td><code>history</code></td><td>Display previously executed commands</td><td>Forensic evidence of attacker activity on a compromised host</td></tr>
         </tbody>
       </table>
     </section>
@@ -357,6 +373,10 @@
           <tr><td><code>openssl enc -aes-256-cbc -salt -in &lt;file&gt;</code></td><td>Encrypt a file using AES-256-CBC</td><td>OpenSSL alternative to GPG for symmetric encryption</td></tr>
           <tr><td><code>openssl s_client -connect host:port</code></td><td>Diagnostic SSL/TLS handshake — inspect certificate and ciphers</td><td>Audit APIs and web services for data-in-transit security</td></tr>
           <tr><td><code>openssl x509 -in cert.pem -text -noout</code></td><td>Inspect an X.509 certificate's details</td><td>Check issuer, validity dates, and key algorithm</td></tr>
+          <tr><td><code>openssl genrsa -out key.pem 4096</code></td><td>Generate a 4096-bit RSA private key</td><td>Foundation for TLS certificates and key-based authentication</td></tr>
+          <tr><td><code>openssl req -new -x509 -key key.pem -out cert.pem -days 365</code></td><td>Generate a self-signed X.509 certificate</td><td>Used for testing TLS configurations in lab environments</td></tr>
+          <tr><td><code>openssl dgst -sha256 &lt;file&gt;</code></td><td>Compute SHA-256 digest using OpenSSL</td><td>Alternative to <code>sha256sum</code> — consistent across platforms</td></tr>
+          <tr><td><code>openssl rand -base64 32</code></td><td>Generate 32 bytes of cryptographically secure random data</td><td>Create strong passwords, tokens, or encryption keys</td></tr>
         </tbody>
       </table>
     </section>
@@ -456,6 +476,77 @@
           <tr><td>Data / Endpoints / Applications</td><td>Client</td></tr>
           <tr><td>Identity Management / Network Control</td><td>Shared</td></tr>
           <tr><td>Operating System / Physical Infrastructure</td><td>Cloud Provider</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         15. TEXT PROCESSING & OUTPUT CONTROL
+         ═══════════════════════════════════════════════════════════ -->
+    <section id="text-proc" class="card">
+      <h2>15. Text Processing &amp; Output Control</h2>
+      <p>Linux provides powerful text-processing utilities that form the backbone of log analysis, data extraction, and automated reporting in security operations.</p>
+      <table class="summary-table">
+        <thead><tr><th>Command</th><th>Purpose</th><th>Security Context</th></tr></thead>
+        <tbody>
+          <tr><td><code>echo "text"</code></td><td>Print text or variable values to stdout</td><td>Scripting: append firewall rules, generate configs, write markers to logs</td></tr>
+          <tr><td><code>head -n N &lt;file&gt;</code></td><td>Show the first N lines</td><td>Preview large log files before committing to full analysis</td></tr>
+          <tr><td><code>tail -n N &lt;file&gt;</code></td><td>Show the last N lines</td><td>Monitor recent activity; <code>tail -f</code> streams live updates</td></tr>
+          <tr><td><code>wc -l &lt;file&gt;</code></td><td>Count lines in a file</td><td>Establish log baselines — a sudden spike may indicate an attack</td></tr>
+          <tr><td><code>sort [-n] [-u] &lt;file&gt;</code></td><td>Sort lines; <code>-n</code> numeric, <code>-u</code> unique</td><td>De-duplicate IPs from access logs for threat enumeration</td></tr>
+          <tr><td><code>cut -d':' -f1 &lt;file&gt;</code></td><td>Extract delimited fields</td><td>Parse <code>/etc/passwd</code> to list usernames for auditing</td></tr>
+          <tr><td><code>tee &lt;file&gt;</code></td><td>Split output to both screen and a file</td><td>Document live investigation while observing results in real-time</td></tr>
+          <tr><td><code>man &lt;command&gt;</code></td><td>Display the full manual page for any command</td><td>Always consult the manual before running unfamiliar tools in production</td></tr>
+          <tr><td><code>which &lt;cmd&gt;</code></td><td>Show the resolved path of a command</td><td>Verify you are executing the legitimate binary, not a trojanised copy</td></tr>
+          <tr><td><code>alias</code></td><td>List defined command shortcuts</td><td>Attackers may alias commands to hide malicious behaviour — always inspect</td></tr>
+          <tr><td><code>history</code></td><td>Show previously executed shell commands</td><td>Forensic evidence of attacker actions on a compromised system</td></tr>
+          <tr><td><code>cmd1 | cmd2</code></td><td>Pipe output of one command into another</td><td>Chain tools: <code>cat access.log | grep 404 | wc -l</code></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         16. OPENSSL QUICK REFERENCE
+         ═══════════════════════════════════════════════════════════ -->
+    <section id="openssl-ref" class="card">
+      <h2>16. OpenSSL Quick Reference</h2>
+      <p>OpenSSL is the Swiss-army knife of cryptography — a single toolkit for encryption, hashing, certificate management, and TLS diagnostics. Mastering these sub-commands is essential for any security professional.</p>
+
+      <h3>Symmetric Encryption</h3>
+      <table class="summary-table">
+        <thead><tr><th>Command</th><th>Purpose</th><th>Key Notes</th></tr></thead>
+        <tbody>
+          <tr><td><code>openssl enc -aes-256-cbc -salt -in plain.txt -out encrypted.bin</code></td><td>Encrypt a file with AES-256-CBC</td><td>Always use <code>-salt</code> to defend against rainbow-table attacks</td></tr>
+          <tr><td><code>openssl enc -d -aes-256-cbc -in encrypted.bin -out plain.txt</code></td><td>Decrypt an AES-256-CBC encrypted file</td><td>Requires the same passphrase used during encryption</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Hashing &amp; Digests</h3>
+      <table class="summary-table">
+        <thead><tr><th>Command</th><th>Purpose</th><th>Key Notes</th></tr></thead>
+        <tbody>
+          <tr><td><code>openssl dgst -sha256 &lt;file&gt;</code></td><td>Compute SHA-256 file hash</td><td>Cross-platform alternative to <code>sha256sum</code></td></tr>
+          <tr><td><code>openssl dgst -md5 &lt;file&gt;</code></td><td>Compute MD5 hash</td><td>Legacy use only — MD5 is collision-prone</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Key &amp; Certificate Management</h3>
+      <table class="summary-table">
+        <thead><tr><th>Command</th><th>Purpose</th><th>Key Notes</th></tr></thead>
+        <tbody>
+          <tr><td><code>openssl genrsa -out key.pem 4096</code></td><td>Generate a 4096-bit RSA private key</td><td>Foundation for TLS certificates and PKI</td></tr>
+          <tr><td><code>openssl req -new -x509 -key key.pem -out cert.pem -days 365</code></td><td>Create a self-signed X.509 certificate</td><td>Lab/testing use — production requires CA-signed certs</td></tr>
+          <tr><td><code>openssl x509 -in cert.pem -text -noout</code></td><td>Inspect certificate details</td><td>Verify issuer, validity, key algorithm, and SANs</td></tr>
+          <tr><td><code>openssl s_client -connect host:443</code></td><td>Perform TLS handshake and show certificate chain</td><td>Audit web services for protocol version and cipher strength</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Random Data Generation</h3>
+      <table class="summary-table">
+        <thead><tr><th>Command</th><th>Purpose</th><th>Key Notes</th></tr></thead>
+        <tbody>
+          <tr><td><code>openssl rand -base64 32</code></td><td>Generate 32 bytes of CSPRNG data, Base64-encoded</td><td>Create strong passwords, API tokens, or encryption keys</td></tr>
+          <tr><td><code>openssl rand -hex 16</code></td><td>Generate 16 bytes of random hex</td><td>Useful for session IDs or nonces</td></tr>
         </tbody>
       </table>
     </section>
