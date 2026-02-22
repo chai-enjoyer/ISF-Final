@@ -4226,5 +4226,417 @@ const QUIZ_DATA = [
     "correct": [0],
     "selectCount": 1,
     "acceptedAnswers": []
+  },
+  {
+    "id": 217,
+    "category": "Threats & Vulnerabilities",
+    "difficulty": "easy",
+    "question": "What does OWASP stand for?",
+    "hint": "It is a non-profit foundation focused on web application security.",
+    "explanation": "OWASP stands for Open Worldwide Application Security Project. It is a non-profit foundation that produces freely available resources, tools, and standards for improving web application security, including the widely referenced OWASP Top 10.",
+    "type": "input",
+    "options": [],
+    "correct": [],
+    "selectCount": 0,
+    "acceptedAnswers": ["Open Worldwide Application Security Project", "open worldwide application security project", "OWASP", "Open Web Application Security Project", "open web application security project"]
+  },
+  {
+    "id": 218,
+    "category": "Threats & Vulnerabilities",
+    "difficulty": "medium",
+    "question": "According to the OWASP Top 10 (2025), which category is ranked #1 as the most critical web application security risk?",
+    "hint": "It relates to users acting outside their intended permissions.",
+    "explanation": "Broken Access Control remains at #1 in the 2025 OWASP Top 10, found in 100% of applications tested. It covers scenarios where users can access resources or perform actions beyond their intended permissions, including IDOR, privilege escalation, URL parameter tampering, JWT/cookie manipulation, and CORS misconfiguration.",
+    "type": "single",
+    "options": [
+      "Broken Access Control",
+      "Injection",
+      "Cryptographic Failures",
+      "Security Misconfiguration"
+    ],
+    "correct": [0],
+    "selectCount": 1,
+    "acceptedAnswers": []
+  },
+  {
+    "id": 219,
+    "category": "Threats & Vulnerabilities",
+    "difficulty": "hard",
+    "question": "Which of the following are NEW categories introduced in the OWASP Top 10 (2025)? (Select all that apply)",
+    "hint": "Two categories are entirely new in 2025 — one related to dependencies and one related to error handling.",
+    "explanation": "The 2025 OWASP Top 10 introduced two new categories: A03 Software Supply Chain Failures (reflecting risks like SolarWinds and Log4Shell) and A10 Mishandling of Exceptional Conditions (replacing SSRF, focusing on error handling and failing open). Insecure Design and Security Misconfiguration existed in 2021 but were reshuffled.",
+    "type": "multi",
+    "options": [
+      "Software Supply Chain Failures",
+      "Mishandling of Exceptional Conditions",
+      "Insecure Design",
+      "Security Misconfiguration"
+    ],
+    "correct": [0, 1],
+    "selectCount": 2,
+    "acceptedAnswers": []
+  },
+  {
+    "id": 220,
+    "category": "Threats & Vulnerabilities",
+    "difficulty": "medium",
+    "question": "In the OWASP Top 10 (2025), which NEW category addresses risks from vulnerable third-party dependencies, compromised upstream packages, and untracked component versions?",
+    "hint": "Think about SolarWinds and Log4Shell — real-world supply chain attacks.",
+    "explanation": "OWASP A03: Software Supply Chain Failures addresses risks from vulnerable/outdated dependencies, compromised upstream packages, and lack of SBOM management. Real-world examples include SolarWinds (2019), Log4Shell (2021), and the Bybit hack (2025).",
+    "type": "single",
+    "options": [
+      "A03: Software Supply Chain Failures",
+      "A08: Software or Data Integrity Failures",
+      "A02: Security Misconfiguration",
+      "A06: Insecure Design"
+    ],
+    "correct": [0],
+    "selectCount": 1,
+    "acceptedAnswers": []
+  },
+  {
+    "id": 221,
+    "category": "Threats & Vulnerabilities",
+    "difficulty": "hard",
+    "question": "What is OWASP A09 (2025) 'Security Logging & Alerting Failures', and why is 'Alerting' emphasised?",
+    "hint": "Without this capability, breaches can go undetected for years.",
+    "explanation": "A09 is Security Logging & Alerting Failures. The name emphasises not just logging but also active alerting to drive incident response. Without logging AND alerting, breaches go undetected for years. Prevention includes: logging all security-relevant events, append-only audit trails, honeytokens, SOC playbooks, and adopting NIST 800-61r2 for incident response.",
+    "type": "single",
+    "options": [
+      "Security Logging & Alerting Failures — emphasises active response to logged events",
+      "Software or Data Integrity Failures — unsigned code allows supply-chain attacks",
+      "Broken Access Control — users escalate privileges undetected",
+      "Authentication Failures — stolen credentials remain valid"
+    ],
+    "correct": [0],
+    "selectCount": 1,
+    "acceptedAnswers": []
+  },
+  {
+    "id": 222,
+    "category": "Threats & Vulnerabilities",
+    "difficulty": "easy",
+    "question": "What is SQL Injection?",
+    "hint": "It involves inserting malicious code into database queries through input fields.",
+    "explanation": "SQL Injection is a code-injection attack where malicious SQL statements are inserted into input fields (login forms, search boxes, URL parameters) that interact with a database. The database executes the injected SQL as a legitimate query, potentially allowing the attacker to bypass authentication, extract sensitive data, modify records, or even execute operating system commands.",
+    "type": "single",
+    "options": [
+      "Inserting malicious SQL code into input fields to manipulate database queries",
+      "Encrypting database records to prevent unauthorized access",
+      "Using SQL commands to create secure database connections",
+      "A method of database backup and recovery"
+    ],
+    "correct": [0],
+    "selectCount": 1,
+    "acceptedAnswers": []
+  },
+  {
+    "id": 223,
+    "category": "Threats & Vulnerabilities",
+    "difficulty": "medium",
+    "question": "What is the PRIMARY defence against SQL Injection attacks?",
+    "hint": "It separates SQL code from user-supplied data.",
+    "explanation": "Parameterised queries (prepared statements) are the primary defence against SQL injection. They separate SQL code from data by using placeholders for user input — the database treats the input strictly as data, never as executable SQL code. This completely prevents injection regardless of what the user types.",
+    "type": "single",
+    "options": [
+      "Parameterised queries (prepared statements)",
+      "Web Application Firewall (WAF)",
+      "Input length validation",
+      "Disabling database error messages"
+    ],
+    "correct": [0],
+    "selectCount": 1,
+    "acceptedAnswers": []
+  },
+  {
+    "id": 224,
+    "category": "Threats & Vulnerabilities",
+    "difficulty": "hard",
+    "question": "In a Blind SQL Injection attack, how does the attacker extract information when the application does not return data directly?",
+    "hint": "The attacker observes differences in application behaviour or response timing.",
+    "explanation": "In Blind SQL Injection, the application does not display query results directly. The attacker infers information by observing: (1) Boolean-based — different application responses for true/false conditions, or (2) Time-based — injecting SLEEP() or WAITFOR DELAY to cause deliberate delays, measuring whether the condition was true based on response time.",
+    "type": "single",
+    "options": [
+      "By observing true/false responses or deliberate time delays in server responses",
+      "By reading database error messages displayed on the page",
+      "By intercepting encrypted database traffic with Wireshark",
+      "By brute-forcing the database password through the login form"
+    ],
+    "correct": [0],
+    "selectCount": 1,
+    "acceptedAnswers": []
+  },
+  {
+    "id": 225,
+    "category": "Network Defense",
+    "difficulty": "easy",
+    "question": "What is the primary security risk of using Telnet for remote administration?",
+    "hint": "Consider what happens to your credentials during transmission.",
+    "explanation": "Telnet transmits all data — including usernames, passwords, and commands — in cleartext (unencrypted). Anyone on the same network segment can capture credentials using a packet analyser like Wireshark or tcpdump. Telnet should always be replaced with SSH, which encrypts all traffic.",
+    "type": "single",
+    "options": [
+      "All data including credentials is transmitted in cleartext",
+      "It uses too much network bandwidth",
+      "It does not support remote command execution",
+      "It requires a graphical user interface"
+    ],
+    "correct": [0],
+    "selectCount": 1,
+    "acceptedAnswers": []
+  },
+  {
+    "id": 226,
+    "category": "Network Defense",
+    "difficulty": "medium",
+    "question": "Which SSH configuration setting should be set to 'no' to prevent direct root access via SSH?",
+    "hint": "It controls whether the root user can log in directly over SSH.",
+    "explanation": "Setting 'PermitRootLogin no' in /etc/ssh/sshd_config prevents direct root access via SSH. This is a critical hardening step — administrators must log in with a regular account and use sudo for privileged operations, providing an audit trail of who performed administrative actions.",
+    "type": "input",
+    "options": [],
+    "correct": [],
+    "selectCount": 0,
+    "acceptedAnswers": ["PermitRootLogin", "permitrootlogin", "PermitRootLogin no"]
+  },
+  {
+    "id": 227,
+    "category": "Network Defense",
+    "difficulty": "medium",
+    "question": "Which of the following are advantages of SSH over Telnet? (Select all that apply)",
+    "hint": "Think about the security properties SSH provides that Telnet lacks.",
+    "explanation": "SSH provides encrypted communication (protecting credentials and data), public-key authentication (eliminating password-based attacks), and HMAC integrity checking (detecting any modification of data in transit). Telnet provides none of these — all data is sent in cleartext with no integrity or authentication mechanisms beyond basic passwords.",
+    "type": "multi",
+    "options": [
+      "Encrypted communication",
+      "Public-key authentication",
+      "Integrity checking (HMAC)",
+      "Faster connection speed"
+    ],
+    "correct": [0, 1, 2],
+    "selectCount": 3,
+    "acceptedAnswers": []
+  },
+  {
+    "id": 228,
+    "category": "Security Assessment",
+    "difficulty": "easy",
+    "question": "What is Wireshark primarily used for?",
+    "hint": "It captures and analyses network packets.",
+    "explanation": "Wireshark is the world's most widely used network protocol analyser. It captures live network traffic or reads saved PCAP files and provides deep inspection of hundreds of protocols — from Ethernet frames (Layer 2) through application-layer protocols like HTTP, DNS, and TLS (Layer 7).",
+    "type": "single",
+    "options": [
+      "Capturing and analysing network traffic at the packet level",
+      "Scanning for open ports on remote hosts",
+      "Managing firewall rules and access control lists",
+      "Encrypting network communications"
+    ],
+    "correct": [0],
+    "selectCount": 1,
+    "acceptedAnswers": []
+  },
+  {
+    "id": 229,
+    "category": "Security Assessment",
+    "difficulty": "medium",
+    "question": "Which Wireshark display filter would you use to show only SYN packets (indicating potential port scanning)?",
+    "hint": "SYN is a TCP flag. SYN-only packets have SYN=1 and ACK=0.",
+    "explanation": "The filter 'tcp.flags.syn == 1 && tcp.flags.ack == 0' shows only TCP SYN packets without the ACK flag — these are the initial packets of a TCP handshake. A large volume of SYN-only packets to sequential ports is a strong indicator of port scanning activity.",
+    "type": "single",
+    "options": [
+      "tcp.flags.syn == 1 && tcp.flags.ack == 0",
+      "tcp.port == syn",
+      "ip.flags.scan == true",
+      "frame.type == SYN"
+    ],
+    "correct": [0],
+    "selectCount": 1,
+    "acceptedAnswers": []
+  },
+  {
+    "id": 230,
+    "category": "Security Assessment",
+    "difficulty": "hard",
+    "question": "What Wireshark feature allows you to reconstruct and read the full content of a communication between two hosts, including cleartext credentials sent over HTTP or Telnet?",
+    "hint": "It reassembles all packets in a connection into a readable conversation.",
+    "explanation": "The 'Follow TCP Stream' feature in Wireshark reassembles all packets in a TCP connection into a single readable conversation. This is invaluable for forensic analysis — it can reveal cleartext credentials transmitted over HTTP POST requests, Telnet sessions, or FTP logins.",
+    "type": "single",
+    "options": [
+      "Follow TCP Stream",
+      "Protocol Hierarchy Statistics",
+      "IO Graph",
+      "Expert Information"
+    ],
+    "correct": [0],
+    "selectCount": 1,
+    "acceptedAnswers": []
+  },
+  {
+    "id": 231,
+    "category": "Network Defense",
+    "difficulty": "easy",
+    "question": "What command would you use to query the DNS A record for 'example.com'?",
+    "hint": "It is one of the most basic network diagnostic commands.",
+    "explanation": "The command 'nslookup example.com' queries the configured DNS server to resolve the domain name to its IP address. It is a fundamental network diagnostic tool used to verify DNS resolution, detect DNS hijacking, and troubleshoot connectivity issues.",
+    "type": "input",
+    "options": [],
+    "correct": [],
+    "selectCount": 0,
+    "acceptedAnswers": ["nslookup example.com", "nslookup", "dig example.com"]
+  },
+  {
+    "id": 232,
+    "category": "Network Defense",
+    "difficulty": "medium",
+    "question": "What DNS-based attack involves encoding data inside DNS queries to exfiltrate information through firewalls that allow DNS traffic?",
+    "hint": "Look for unusually long subdomain strings in DNS queries.",
+    "explanation": "DNS Tunnelling encodes data within DNS query names (using long subdomain strings) or TXT record responses to create a covert communication channel. Because most firewalls allow DNS traffic (port 53), this technique can bypass network controls to exfiltrate data or maintain command-and-control (C2) connections.",
+    "type": "single",
+    "options": [
+      "DNS Tunnelling",
+      "DNS Cache Poisoning",
+      "DNS Amplification",
+      "DNS Hijacking"
+    ],
+    "correct": [0],
+    "selectCount": 1,
+    "acceptedAnswers": []
+  },
+  {
+    "id": 233,
+    "category": "Threats & Vulnerabilities",
+    "difficulty": "expert",
+    "question": "Match each OWASP Top 10 (2025) category with its description:\n\n| Category | Description |\n| --- | --- |\n| A01: Broken Access Control | ? |\n| A03: Software Supply Chain Failures | ? |\n| A06: Insecure Design | ? |\n| A10: Mishandling of Exceptional Conditions | ? |\n\nWhich of the following correctly pairs A10?",
+    "hint": "This is a new category in 2025 that replaced SSRF.",
+    "explanation": "OWASP A10: Mishandling of Exceptional Conditions is new in 2025. It focuses on improper error handling, failing open (instead of closed), error messages leaking sensitive data, unchecked return values, and state corruption. Prevention: catch every exception at the point of origin, always fail closed, use a global exception handler, rate limiting, and centralised error handling.",
+    "type": "single",
+    "options": [
+      "Improper error handling, failing open, state corruption in transactions",
+      "Users acting outside intended permissions — IDOR, privilege escalation",
+      "Compromised upstream packages, untracked dependencies, no SBOM",
+      "Design and architectural flaws — requires threat modelling, not just secure coding"
+    ],
+    "correct": [0],
+    "selectCount": 1,
+    "acceptedAnswers": []
+  },
+  {
+    "id": 234,
+    "category": "Threats & Vulnerabilities",
+    "difficulty": "medium",
+    "question": "In the OWASP Top 10 (2025), Security Misconfiguration moved from which position to which?",
+    "hint": "It was lower in 2021 but moved up in 2025 — found in 100% of applications tested.",
+    "explanation": "Security Misconfiguration moved from #5 (A05 in 2021) to #2 (A02 in 2025). It was found in 100% of applications tested and covers missing hardening, default credentials, unnecessary features, verbose errors, missing security headers, and unpatched systems.",
+    "type": "single",
+    "options": [
+      "From #5 to #2",
+      "From #3 to #1",
+      "From #7 to #2",
+      "From #2 to #5"
+    ],
+    "correct": [0],
+    "selectCount": 1,
+    "acceptedAnswers": []
+  },
+  {
+    "id": 235,
+    "category": "Threats & Vulnerabilities",
+    "difficulty": "hard",
+    "question": "Which of the following are prevention measures for OWASP A07 (2025) Authentication Failures? (Select all that apply)",
+    "hint": "Think about modern authentication best practices recommended by NIST.",
+    "explanation": "A07 prevention includes: enforcing MFA, checking passwords against breach lists (e.g., haveibeenpwned.com), aligning with NIST 800-63b guidelines, and never forcing password rotation unless a breach is suspected. Using CAPTCHA alone is insufficient — it helps but is not a primary authentication control.",
+    "type": "multi",
+    "options": [
+      "Enforce multi-factor authentication (MFA)",
+      "Check new passwords against known breach lists",
+      "Align with NIST 800-63b password guidelines",
+      "Force password rotation every 30 days"
+    ],
+    "correct": [0, 1, 2],
+    "selectCount": 3,
+    "acceptedAnswers": []
+  },
+  {
+    "id": 236,
+    "category": "Threats & Vulnerabilities",
+    "difficulty": "medium",
+    "question": "What does OWASP A10 (2025) 'Mishandling of Exceptional Conditions' recommend as the correct way to handle a failed multi-step transaction?",
+    "hint": "Think about what happens when a bank transfer is interrupted midway.",
+    "explanation": "OWASP A10 recommends 'failing closed' — rolling back the entire transaction and starting over. Attempting to recover a transaction partway through can create unrecoverable errors or exploitable state corruption. For example, in a financial transaction (debit user → credit destination → log), an interruption without proper rollback could allow an attacker to drain accounts.",
+    "type": "single",
+    "options": [
+      "Roll back the entire transaction (fail closed) and start over",
+      "Continue from the last successful step",
+      "Log the error and allow the partial transaction to complete",
+      "Retry the failed step automatically without user notification"
+    ],
+    "correct": [0],
+    "selectCount": 1,
+    "acceptedAnswers": []
+  },
+  {
+    "id": 237,
+    "category": "Threats & Vulnerabilities",
+    "difficulty": "expert",
+    "question": "Which of the following real-world incidents are directly related to OWASP A03 (2025) Software Supply Chain Failures? (Select all that apply)",
+    "hint": "These all involved compromised or vulnerable upstream components.",
+    "explanation": "All three are supply chain attacks: SolarWinds (2019) involved a trojanised software update; Log4Shell (2021) was a critical vulnerability in the widely-used Log4j library; the Bybit hack (2025) exploited supply chain weaknesses. A brute-force attack on SSH is an authentication attack (A07), not a supply chain issue.",
+    "type": "multi",
+    "options": [
+      "SolarWinds Orion compromise (2019)",
+      "Log4Shell vulnerability (2021)",
+      "Bybit cryptocurrency hack (2025)",
+      "Brute-force attack on SSH credentials"
+    ],
+    "correct": [0, 1, 2],
+    "selectCount": 3,
+    "acceptedAnswers": []
+  },
+  {
+    "id": 238,
+    "category": "Threats & Vulnerabilities",
+    "difficulty": "hard",
+    "question": "What is the key difference between OWASP A03 (Software Supply Chain Failures) and A08 (Software or Data Integrity Failures)?",
+    "hint": "One focuses on where components come from, the other on verifying they haven't been tampered with.",
+    "explanation": "A03 focuses on the supply chain itself — tracking dependencies, monitoring for vulnerabilities in upstream packages, SBOM management, and trusting sources. A08 focuses on verifying integrity at a lower level — digital signatures, CI/CD pipeline security, preventing insecure deserialisation, and ensuring updates haven't been tampered with.",
+    "type": "single",
+    "options": [
+      "A03 addresses supply chain risks (dependency tracking), A08 addresses integrity verification (signatures, CI/CD)",
+      "A03 focuses on open-source only, A08 focuses on commercial software",
+      "A03 is about network security, A08 is about application security",
+      "There is no meaningful difference — they cover the same risks"
+    ],
+    "correct": [0],
+    "selectCount": 1,
+    "acceptedAnswers": []
+  },
+  {
+    "id": 239,
+    "category": "Threats & Vulnerabilities",
+    "difficulty": "medium",
+    "question": "According to OWASP A04 (2025) Cryptographic Failures, by what year should organisations prepare for post-quantum cryptography?",
+    "hint": "Quantum computers may break current encryption algorithms within the next decade.",
+    "explanation": "OWASP A04 recommends organisations prepare for post-quantum cryptography by 2030. Current algorithms like RSA and ECC may become vulnerable to quantum computing attacks. Organisations should begin planning migration to quantum-resistant algorithms (e.g., CRYSTALS-Kyber, CRYSTALS-Dilithium) identified by NIST.",
+    "type": "single",
+    "options": [
+      "2030",
+      "2025",
+      "2035",
+      "2040"
+    ],
+    "correct": [0],
+    "selectCount": 1,
+    "acceptedAnswers": []
+  },
+  {
+    "id": 240,
+    "category": "Threats & Vulnerabilities",
+    "difficulty": "easy",
+    "question": "What does 'SBOM' stand for in the context of OWASP A03 Software Supply Chain Failures?",
+    "hint": "It's an inventory of all components in your software.",
+    "explanation": "SBOM stands for Software Bill of Materials. It is a formal, structured list of all components, libraries, and dependencies that make up a software product. OWASP A03 recommends SBOM management to track transitive dependencies and identify vulnerable components across the software supply chain.",
+    "type": "input",
+    "options": [],
+    "correct": [],
+    "selectCount": 0,
+    "acceptedAnswers": ["Software Bill of Materials", "software bill of materials", "SBOM"]
   }
 ];

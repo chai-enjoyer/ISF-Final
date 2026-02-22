@@ -742,6 +742,106 @@ const cliScenarios = [
     expected: "openssl x509 -in server-cert.pem -text -noout",
     variations: ["openssl x509 -text -noout -in server-cert.pem"],
     explanation: "The x509 sub-command reads certificate files. The -text flag shows human-readable details, and -noout suppresses the Base64-encoded certificate output."
+  },
+
+  // ── DNS & nslookup (Easy) ──
+  {
+    id: "E-35", difficulty: "easy", category: "Linux Operations",
+    type: "command",
+    scenario: "Use nslookup to query the DNS A record for the domain example.com.",
+    prompt: "user@linux:~$",
+    expected: "nslookup example.com",
+    variations: ["dig example.com", "dig +short example.com", "host example.com"],
+    explanation: "nslookup queries DNS servers to resolve domain names to IP addresses. It is a fundamental tool for network troubleshooting and detecting DNS hijacking."
+  },
+  {
+    id: "E-36", difficulty: "easy", category: "Linux Operations",
+    type: "command",
+    scenario: "Query the MX (mail exchange) records for example.com to identify its email servers.",
+    prompt: "user@linux:~$",
+    expected: "nslookup -type=mx example.com",
+    variations: ["dig mx example.com", "dig example.com mx", "nslookup -q=mx example.com"],
+    explanation: "MX records indicate which servers handle email for a domain. Attackers may check MX records during reconnaissance to identify email infrastructure for phishing or interception."
+  },
+
+  // ── DNS & nslookup (Hard) ──
+  {
+    id: "H-33", difficulty: "hard", category: "Linux Operations",
+    type: "command",
+    scenario: "You suspect DNS poisoning on the local resolver. Query example.com using Google's public DNS server (8.8.8.8) to compare results.",
+    prompt: "user@linux:~$",
+    expected: "nslookup example.com 8.8.8.8",
+    variations: ["dig @8.8.8.8 example.com"],
+    explanation: "Querying a known-good external DNS server and comparing results with the local resolver can reveal DNS poisoning — if the IPs differ, the local cache may be compromised."
+  },
+  {
+    id: "H-34", difficulty: "hard", category: "Linux Operations",
+    type: "command",
+    scenario: "Query the TXT records for example.com to check for SPF, DKIM, and DMARC email authentication entries.",
+    prompt: "user@linux:~$",
+    expected: "nslookup -type=txt example.com",
+    variations: ["dig txt example.com", "dig example.com txt", "nslookup -q=txt example.com"],
+    explanation: "TXT records contain email authentication policies (SPF, DKIM, DMARC) that prevent domain spoofing. Missing TXT records indicate the domain may be vulnerable to email impersonation."
+  },
+
+  // ── Wireshark / tshark (Easy) ──
+  {
+    id: "E-37", difficulty: "easy", category: "Linux Operations",
+    type: "command",
+    scenario: "Use tshark (command-line Wireshark) to start a live packet capture on the eth0 interface.",
+    prompt: "user@linux:~$",
+    expected: "tshark -i eth0",
+    variations: ["sudo tshark -i eth0"],
+    explanation: "tshark is the terminal-based version of Wireshark. The -i flag specifies the capture interface. It provides the same deep protocol dissection as the GUI version."
+  },
+  {
+    id: "E-38", difficulty: "easy", category: "Linux Operations",
+    type: "command",
+    scenario: "Read a previously captured PCAP file called traffic.pcap using tshark and apply a display filter to show only DNS traffic.",
+    prompt: "user@linux:~$",
+    expected: "tshark -r traffic.pcap -Y \"dns\"",
+    variations: ["tshark -r traffic.pcap -Y dns"],
+    explanation: "The -r flag reads a saved capture file, and -Y applies a Wireshark display filter. Filtering DNS traffic is useful for detecting DNS tunnelling or C2 domain lookups."
+  },
+
+  // ── Wireshark / tshark (Hard) ──
+  {
+    id: "H-35", difficulty: "hard", category: "Linux Operations",
+    type: "command",
+    scenario: "Use tshark to read capture.pcap and extract only the queried domain names from DNS traffic.",
+    prompt: "user@linux:~$",
+    expected: "tshark -r capture.pcap -Y \"dns\" -T fields -e dns.qry.name",
+    variations: ["tshark -r capture.pcap -Y dns -T fields -e dns.qry.name"],
+    explanation: "The -T fields -e dns.qry.name option extracts specific protocol fields. This is invaluable for detecting DNS tunnelling (unusually long subdomain strings) and mapping C2 infrastructure."
+  },
+  {
+    id: "H-36", difficulty: "hard", category: "Linux Operations",
+    type: "command",
+    scenario: "Capture live traffic on eth0 using tshark but only display HTTP requests to identify web browsing activity.",
+    prompt: "user@linux:~$",
+    expected: "tshark -i eth0 -Y \"http.request\"",
+    variations: ["sudo tshark -i eth0 -Y \"http.request\"", "tshark -i eth0 -Y http.request"],
+    explanation: "Filtering for http.request shows only outbound HTTP requests, making it easy to identify which websites are being accessed — useful for detecting data exfiltration via HTTP POST."
+  },
+
+  // ── SSH & Telnet ──
+  {
+    id: "E-39", difficulty: "easy", category: "Linux Operations",
+    type: "command",
+    scenario: "Connect to a remote server at 192.168.1.50 using SSH with the username 'admin'.",
+    prompt: "user@linux:~$",
+    expected: "ssh admin@192.168.1.50",
+    variations: ["ssh -l admin 192.168.1.50"],
+    explanation: "SSH (Secure Shell) establishes an encrypted connection to a remote host. All traffic — including credentials and commands — is protected by strong encryption, unlike Telnet."
+  },
+  {
+    id: "H-37", difficulty: "hard", category: "Linux Operations",
+    type: "command",
+    scenario: "Connect to a remote server at 10.0.0.5 using SSH with a specific private key file located at ~/.ssh/deploy_key.",
+    prompt: "user@linux:~$",
+    expected: "ssh -i ~/.ssh/deploy_key user@10.0.0.5",
+    variations: ["ssh -i ~/.ssh/deploy_key -l user 10.0.0.5"],
+    explanation: "The -i flag specifies a private key file for authentication. Key-based authentication is more secure than passwords and is standard practice for cloud and automated deployments."
   }
 ];
 

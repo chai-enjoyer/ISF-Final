@@ -118,6 +118,10 @@
           <tr><td><code>arp -a</code></td><td>Display ARP table (MAC ↔ IP mappings)</td><td>Detect ARP poisoning / unauthorized devices on the LAN</td></tr>
           <tr><td><code>tracert &lt;target&gt;</code> / <code>traceroute</code></td><td>Trace the packet path across hops</td><td>Locate interception, drop, or diversion points</td></tr>
           <tr><td><code>nslookup &lt;domain&gt;</code> / <code>dig</code></td><td>DNS query troubleshooting</td><td>Identify C2 domain resolution patterns; detect DNS hijacking</td></tr>
+          <tr><td><code>nslookup -type=mx &lt;domain&gt;</code></td><td>Query mail exchange records</td><td>Verify email infrastructure; detect MX poisoning</td></tr>
+          <tr><td><code>nslookup -type=ns &lt;domain&gt;</code></td><td>Query authoritative name servers</td><td>Verify DNS delegation; detect NS hijacking</td></tr>
+          <tr><td><code>nslookup &lt;domain&gt; 8.8.8.8</code></td><td>Query a specific DNS server</td><td>Compare results across resolvers to detect DNS poisoning</td></tr>
+          <tr><td><code>dig +short &lt;domain&gt;</code></td><td>Concise DNS query (IP only)</td><td>Scripting-friendly; quick resolution checks</td></tr>
           <tr><td><code>netstat -an</code></td><td>List active connections &amp; listening ports</td><td>Detect unauthorized or persistent C2 beacons</td></tr>
           <tr><td><code>netstat -b</code></td><td>Show the executable tied to each connection (Windows)</td><td>Identify which process opened suspicious connections</td></tr>
           <tr><td><code>ss -tulnp</code></td><td>Modern replacement for netstat (Linux)</td><td>Faster; shows socket statistics with process info</td></tr>
@@ -146,6 +150,8 @@
           <tr><td><code>tshark -i eth0</code></td><td>Terminal-based Wireshark — live capture</td><td>Full Wireshark dissectors available from the CLI</td></tr>
           <tr><td><code>tshark -r file.pcap -Y "http"</code></td><td>Read PCAP and apply display filter</td><td><code>-Y</code> uses Wireshark display-filter syntax</td></tr>
           <tr><td><code>tshark -r file.pcap -T fields -e ip.src</code></td><td>Extract specific fields from a capture</td><td>Useful for automated log parsing and scripting</td></tr>
+          <tr><td><code>tshark -i eth0 -Y "http.request"</code></td><td>Capture live traffic and display only HTTP requests</td><td>Monitor web traffic for suspicious POST requests or credential leaks</td></tr>
+          <tr><td><code>tshark -r file.pcap -Y "dns" -T fields -e dns.qry.name</code></td><td>Extract queried domain names from a capture</td><td>Detect DNS tunnelling (long subdomain strings) or C2 beaconing</td></tr>
         </tbody>
       </table>
     </section>

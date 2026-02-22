@@ -1242,7 +1242,8 @@ section.card p {
   letter-spacing: .05em;
 }
 .summary-table td { color: var(--text); }
-.summary-table td:first-child { min-width: 140px; }
+.summary-table td:first-child { white-space: nowrap; }
+.summary-table td:nth-child(2) { min-width: 140px; }
 .summary-table code {
   background: var(--bg-input);
   padding: 1px 5px;

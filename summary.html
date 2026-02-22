@@ -57,6 +57,14 @@
         <li><a href="#intrusion">Intrusion Analysis Models</a></li>
         <li><a href="#ir">Incident Response &amp; Business Continuity</a></li>
       </ol>
+      <p style="margin-bottom:6px;color:var(--text-secondary);font-size:13px"><em>Supplementary · Web Security, Protocols &amp; Tools</em></p>
+      <ol class="summary-toc" start="19">
+        <li><a href="#owasp">OWASP Top 10 (2025) &amp; Web Application Security</a></li>
+        <li><a href="#sqli">SQL Injection — In Depth</a></li>
+        <li><a href="#wireshark">Wireshark &amp; Packet Analysis</a></li>
+        <li><a href="#ssh-telnet">SSH vs. Telnet &amp; Secure Remote Access</a></li>
+        <li><a href="#dns-nslookup">DNS &amp; nslookup</a></li>
+      </ol>
 
     </div>
 
@@ -221,7 +229,7 @@
       <table class="summary-table">
         <thead><tr><th>Type</th><th>Target</th></tr></thead>
         <tbody>
-          <tr><td>SQL Injection</td><td>Database manipulation via entry fields</td></tr>
+          <tr><td>SQL Injection</td><td>Attacker inserts malicious SQL code into input fields to query, modify, or delete database records. Bypasses authentication, extracts sensitive data. Prevented by parameterised queries, stored procedures, input validation, and WAFs. See <a href="#sqli">Section 20</a> for detail.</td></tr>
           <tr><td>XML Injection</td><td>Corrupts XML data processing</td></tr>
           <tr><td>DLL Injection</td><td>Tricks app into calling malicious DLL</td></tr>
           <tr><td>LDAP Injection</td><td>Extracts sensitive directory information</td></tr>
@@ -858,6 +866,205 @@
         <span class="badge">Functional (test specific components)</span>
         <span class="badge">Operational (full-scale simulation, may interrupt services)</span>
       </div>
+    </section>
+
+    <!-- 19. OWASP Top 10 & Web Application Security -->
+    <section id="owasp" class="card">
+      <h2>19. OWASP Top 10 &amp; Web Application Security</h2>
+      <p>The <strong>Open Worldwide Application Security Project (OWASP)</strong> is a non-profit foundation that produces freely available resources for web application security. Its flagship publication, the <strong>OWASP Top 10</strong>, is the globally recognised standard awareness document for the most critical web application security risks. The latest edition (<strong>2025</strong>) reflects current threat data from hundreds of thousands of real-world applications.</p>
+
+      <h3>OWASP Top 10 (2025)</h3>
+      <table class="summary-table">
+        <thead><tr><th>#</th><th>Category</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td>A01</td><td>Broken Access Control</td><td>Found in 100% of applications tested. Users act outside intended permissions: IDOR, privilege escalation, URL parameter tampering, missing API access controls, JWT/cookie manipulation, CORS misconfiguration, force browsing. <strong>Prevent:</strong> deny by default, enforce record ownership, reusable access-control mechanisms, disable directory listing, log failures, rate-limit APIs.</td></tr>
+          <tr><td>A02</td><td>Security Misconfiguration</td><td>Found in 100% of apps tested. Missing hardening, unnecessary features, default credentials, overly verbose errors, insecure settings, missing security headers, unpatched systems. <strong>Prevent:</strong> repeatable hardening process, minimal platform, patch management, segmented architecture, security headers, automated configuration verification.</td></tr>
+          <tr><td>A03</td><td>Software Supply Chain Failures</td><td>#1 community-ranked risk. Untracked component versions, vulnerable/outdated dependencies, no vulnerability scanning, compromised upstream packages. Real-world examples: SolarWinds (2019), Log4Shell (2021), Bybit (2025). <strong>Prevent:</strong> SBOM management, track transitive dependencies, continuous monitoring, trusted sources, signed packages, reduce attack surface.</td></tr>
+          <tr><td>A04</td><td>Cryptographic Failures</td><td>Weak algorithms (MD5, SHA-1), poor key management, missing encryption at rest or in transit, deprecated hash functions, predictable PRNGs. <strong>Prevent:</strong> classify data by sensitivity, use HSMs, encrypt at rest &amp; in transit (TLS 1.2+), enforce HSTS, salt password hashes (Argon2/scrypt/bcrypt), prepare for post-quantum cryptography by 2030.</td></tr>
+          <tr><td>A05</td><td>Injection</td><td>37 CWEs, 62k+ CVEs. SQL injection (14k+ CVEs), XSS (30k+ CVEs), OS command injection, LDAP injection, ORM injection, Expression Language injection. Classic example: <code>' OR '1'='1</code>. <strong>Prevent:</strong> parameterised APIs, positive server-side input validation, escape special characters, use SAST/DAST/IAST tools.</td></tr>
+          <tr><td>A06</td><td>Insecure Design</td><td>Missing or ineffective security controls at the design level &mdash; distinct from implementation bugs. A secure design cannot be fixed by perfect implementation alone. <strong>Prevent:</strong> threat modelling, secure design patterns, secure development lifecycle (SDLC), paved road methodology, OWASP SAMM, unit and integration tests for critical flows.</td></tr>
+          <tr><td>A07</td><td>Authentication Failures</td><td>36 CWEs. Credential stuffing (including hybrid password-spray variants), brute force, default/weak passwords, missing MFA, improper session management, session fixation, hard-coded credentials. <strong>Prevent:</strong> enforce MFA, check passwords against breach lists, align with NIST 800-63b, never force password rotation unless breach suspected, secure session IDs (high entropy, invalidated on logout).</td></tr>
+          <tr><td>A08</td><td>Software or Data Integrity Failures</td><td>14 CWEs. Failure to verify integrity of software updates, code, and data artifacts. Insecure CI/CD pipelines, auto-update without signature verification, insecure deserialisation, inclusion of functionality from untrusted sources. <strong>Prevent:</strong> digital signatures, vetted repositories, CI/CD access controls, integrity checks on serialised data.</td></tr>
+          <tr><td>A09</td><td>Security Logging &amp; Alerting Failures</td><td>5 CWEs. Without logging and alerting, breaches go undetected for years. Auditable events not logged, log integrity unprotected, no alerting thresholds or escalation, DAST scans not triggering alerts, sensitive data in logs. <strong>Prevent:</strong> log all security-relevant events, encode log data, append-only audit trails, honeytokens, SOC playbooks, adopt NIST 800-61r2 incident response plan.</td></tr>
+          <tr><td>A10</td><td>Mishandling of Exceptional Conditions</td><td>24 CWEs. Improper error handling, failing open, error messages leaking sensitive info, unchecked return values, NULL pointer dereference, logic bugs, state corruption. <strong>Prevent:</strong> catch every exception at the point of origin, fail closed (roll back transactions), global exception handler, rate limiting &amp; resource quotas, centralised error handling, strict input validation, stress &amp; penetration testing.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Key OWASP Resources</h3>
+      <ul class="summary-list">
+        <li><strong>OWASP Testing Guide</strong> &mdash; Comprehensive methodology for web application penetration testing with step-by-step test cases for each vulnerability class.</li>
+        <li><strong>OWASP ASVS (Application Security Verification Standard)</strong> &mdash; A framework of security requirements for designing, developing, and testing secure web applications at three assurance levels.</li>
+        <li><strong>OWASP ZAP (Zed Attack Proxy)</strong> &mdash; Free, open-source DAST (Dynamic Application Security Testing) tool for finding vulnerabilities in web applications during development and testing.</li>
+        <li><strong>OWASP Dependency-Check</strong> &mdash; Software composition analysis tool that identifies known vulnerabilities in third-party libraries and dependencies.</li>
+        <li><strong>OWASP SAMM (Software Assurance Maturity Model)</strong> &mdash; Framework for evaluating and improving an organisation&rsquo;s software security posture across governance, design, implementation, verification, and operations.</li>
+        <li><strong>OWASP Cheat Sheet Series</strong> &mdash; Quick-reference guides for secure implementation of authentication, session management, input validation, cryptographic storage, and more.</li>
+      </ul>
+    </section>
+
+    <!-- 20. SQL Injection — In Depth -->
+    <section id="sqli" class="card">
+      <h2>20. SQL Injection &mdash; In Depth</h2>
+      <p><strong>SQL Injection (SQLi)</strong> is a code-injection technique that exploits input validation failures in applications that construct SQL queries from user-supplied data. It is consistently ranked among the top web application vulnerabilities (OWASP A05: Injection in the 2025 Top 10).</p>
+
+      <h3>How SQL Injection Works</h3>
+      <table class="summary-table">
+        <thead><tr><th>Step</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td>1. Discovery</td><td>Attacker identifies input fields (login forms, search boxes, URL parameters) that interact with a database.</td></tr>
+          <tr><td>2. Injection</td><td>Malicious SQL is inserted into the input &mdash; e.g., <code>' OR 1=1 --</code> in a login field bypasses authentication by making the WHERE clause always true.</td></tr>
+          <tr><td>3. Execution</td><td>The database server executes the injected SQL as a legitimate query, returning unauthorised data or modifying records.</td></tr>
+          <tr><td>4. Exfiltration</td><td>Attacker extracts sensitive data (credentials, PII, financial records) or escalates to OS-level command execution via <code>xp_cmdshell</code> (MSSQL).</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Types of SQL Injection</h3>
+      <table class="summary-table">
+        <thead><tr><th>Type</th><th>Mechanism</th><th>Detection</th></tr></thead>
+        <tbody>
+          <tr><td>In-Band (Classic)</td><td>Attacker uses the same communication channel to inject and retrieve data &mdash; results appear directly in the application response.</td><td>Error messages, UNION-based extraction</td></tr>
+          <tr><td>Blind (Boolean/Time-based)</td><td>Application does not return data directly. Attacker infers information from application behaviour (true/false responses) or deliberate time delays (<code>SLEEP(5)</code>).</td><td>Response time analysis, differential responses</td></tr>
+          <tr><td>Out-of-Band</td><td>Data is exfiltrated through a different channel (DNS lookups, HTTP requests to attacker-controlled server). Used when in-band is unreliable.</td><td>DNS/HTTP log monitoring on attacker infrastructure</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Prevention &amp; Defence</h3>
+      <ul class="summary-list">
+        <li><strong>Parameterised Queries (Prepared Statements)</strong> &mdash; Separate SQL code from data. The database treats user input strictly as data, never as executable code. This is the <em>primary</em> defence.</li>
+        <li><strong>Stored Procedures</strong> &mdash; Pre-compiled SQL that limits dynamic query construction and reduces injection surface.</li>
+        <li><strong>Input Validation &amp; Sanitisation</strong> &mdash; Whitelist acceptable characters, reject special SQL characters (<code>'</code>, <code>;</code>, <code>--</code>), enforce type and length constraints.</li>
+        <li><strong>Least Privilege</strong> &mdash; Database accounts used by the application should have minimal permissions &mdash; no <code>DROP</code>, <code>ALTER</code>, or administrative rights.</li>
+        <li><strong>Web Application Firewall (WAF)</strong> &mdash; Inspects HTTP requests and blocks known SQLi patterns. Defence-in-depth layer, not a primary control.</li>
+        <li><strong>Error Handling</strong> &mdash; Never expose raw database error messages to users. Generic error pages prevent attackers from learning database structure.</li>
+      </ul>
+    </section>
+
+    <!-- 21. Wireshark & Packet Analysis -->
+    <section id="wireshark" class="card">
+      <h2>21. Wireshark &amp; Packet Analysis</h2>
+      <p><strong>Wireshark</strong> is the world&rsquo;s most widely used network protocol analyser. It captures live traffic or reads saved PCAP files and provides deep inspection of hundreds of protocols. Its CLI counterpart, <strong>tshark</strong>, offers the same dissection engine for scripted and headless environments.</p>
+
+      <h3>Core Capabilities</h3>
+      <ul class="summary-list">
+        <li><strong>Live Capture</strong> &mdash; Captures packets on any available interface in real-time with configurable capture filters (BPF syntax) to limit volume.</li>
+        <li><strong>Deep Protocol Dissection</strong> &mdash; Decodes hundreds of protocols from Layer 2 (Ethernet) through Layer 7 (HTTP, DNS, TLS, SMB, etc.).</li>
+        <li><strong>Display Filters</strong> &mdash; Powerful post-capture filtering: <code>http.request.method == "POST"</code>, <code>ip.src == 10.0.0.1</code>, <code>tcp.port == 443</code>.</li>
+        <li><strong>Follow TCP/UDP Stream</strong> &mdash; Reconstructs entire conversations between hosts, revealing cleartext credentials, HTTP requests, or DNS queries.</li>
+        <li><strong>Statistics &amp; IO Graphs</strong> &mdash; Protocol hierarchy, conversation lists, endpoint rankings, and throughput graphs for traffic profiling.</li>
+        <li><strong>Export Objects</strong> &mdash; Extract transferred files (images, executables, documents) from HTTP, SMB, or TFTP sessions for malware analysis.</li>
+      </ul>
+
+      <h3>Common Display Filters</h3>
+      <table class="summary-table">
+        <thead><tr><th>Filter</th><th>Purpose</th></tr></thead>
+        <tbody>
+          <tr><td><code>http</code></td><td>Show only HTTP traffic</td></tr>
+          <tr><td><code>dns</code></td><td>Show only DNS queries and responses</td></tr>
+          <tr><td><code>tcp.port == 22</code></td><td>Filter SSH traffic</td></tr>
+          <tr><td><code>ip.addr == 192.168.1.0/24</code></td><td>Traffic to/from a subnet</td></tr>
+          <tr><td><code>tcp.flags.syn == 1 &amp;&amp; tcp.flags.ack == 0</code></td><td>SYN-only packets &mdash; detect port scans</td></tr>
+          <tr><td><code>frame contains "password"</code></td><td>Search packet payloads for a string</td></tr>
+          <tr><td><code>tls.handshake.type == 1</code></td><td>TLS Client Hello messages &mdash; identify TLS connections</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Security Use Cases</h3>
+      <table class="summary-table">
+        <thead><tr><th>Scenario</th><th>What to Look For</th></tr></thead>
+        <tbody>
+          <tr><td>Credential theft</td><td>Cleartext passwords in HTTP POST, FTP, Telnet streams (Follow TCP Stream)</td></tr>
+          <tr><td>Malware C2 detection</td><td>Unusual DNS queries (long subdomains = DNS tunnelling), beaconing intervals</td></tr>
+          <tr><td>Data exfiltration</td><td>Large outbound transfers, unusual protocols on standard ports</td></tr>
+          <tr><td>Network reconnaissance</td><td>SYN scans (many SYN packets, few SYN-ACK responses), sequential port access</td></tr>
+          <tr><td>ARP poisoning</td><td>Duplicate IP-to-MAC mappings, gratuitous ARP broadcasts</td></tr>
+        </tbody>
+      </table>
+
+      <p><em>Key Insight:</em> Running Wireshark on a <strong>production network</strong> carries operational risk &mdash; it places the NIC in promiscuous mode, which increases CPU load and may violate organisational policy. Always obtain authorisation before capturing traffic.</p>
+    </section>
+
+    <!-- 22. SSH vs. Telnet & Secure Remote Access -->
+    <section id="ssh-telnet" class="card">
+      <h2>22. SSH vs. Telnet &amp; Secure Remote Access</h2>
+      <p>Remote access protocols allow administrators to manage systems over a network. The choice between SSH and Telnet has profound security implications.</p>
+
+      <h3>Protocol Comparison</h3>
+      <table class="summary-table">
+        <thead><tr><th>Feature</th><th>Telnet</th><th>SSH</th></tr></thead>
+        <tbody>
+          <tr><td>Port</td><td>23</td><td>22</td></tr>
+          <tr><td>Encryption</td><td>None &mdash; all data transmitted in cleartext</td><td>Full encryption (AES, ChaCha20) for all traffic</td></tr>
+          <tr><td>Authentication</td><td>Username/password only (sent in cleartext)</td><td>Password, public-key, certificate, MFA</td></tr>
+          <tr><td>Integrity</td><td>None &mdash; data can be modified in transit</td><td>HMAC integrity checking on every packet</td></tr>
+          <tr><td>Risk Level</td><td>Critical &mdash; credentials visible to any network sniffer</td><td>Low &mdash; encrypted tunnel protects confidentiality</td></tr>
+          <tr><td>Modern Use</td><td>Legacy only &mdash; should be disabled on all systems</td><td>Industry standard for remote administration</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Why Telnet Is Dangerous</h3>
+      <ul class="summary-list">
+        <li><strong>Cleartext Transmission</strong> &mdash; Usernames, passwords, and all commands are sent unencrypted. Anyone on the same network segment can capture credentials using Wireshark or tcpdump.</li>
+        <li><strong>No Integrity Protection</strong> &mdash; A man-in-the-middle attacker can modify commands in transit without detection.</li>
+        <li><strong>No Host Verification</strong> &mdash; Telnet has no mechanism to verify the identity of the remote server, making it vulnerable to spoofing attacks.</li>
+      </ul>
+
+      <h3>SSH Key Features</h3>
+      <ul class="summary-list">
+        <li><strong>Public-Key Authentication</strong> &mdash; Eliminates password-based attacks. Uses asymmetric key pairs (<code>ssh-keygen -t ed25519</code>).</li>
+        <li><strong>Port Forwarding / Tunnelling</strong> &mdash; SSH can tunnel other protocols through its encrypted channel, securing otherwise insecure traffic.</li>
+        <li><strong>SCP / SFTP</strong> &mdash; Secure file transfer built on the SSH protocol, replacing insecure FTP.</li>
+        <li><strong>Agent Forwarding</strong> &mdash; Allows authentication to chain across multiple SSH hops without exposing private keys.</li>
+      </ul>
+
+      <h3>Hardening SSH</h3>
+      <table class="summary-table">
+        <thead><tr><th>Setting (<code>sshd_config</code>)</th><th>Recommended Value</th><th>Purpose</th></tr></thead>
+        <tbody>
+          <tr><td><code>PermitRootLogin</code></td><td><code>no</code></td><td>Prevent direct root access &mdash; force use of sudo</td></tr>
+          <tr><td><code>PasswordAuthentication</code></td><td><code>no</code></td><td>Enforce key-based authentication only</td></tr>
+          <tr><td><code>MaxAuthTries</code></td><td><code>3</code></td><td>Limit brute-force attempts per connection</td></tr>
+          <tr><td><code>Protocol</code></td><td><code>2</code></td><td>Disable SSHv1 (vulnerable to known attacks)</td></tr>
+          <tr><td><code>AllowUsers</code></td><td>Specific usernames</td><td>Whitelist authorised users</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 23. DNS & nslookup -->
+    <section id="dns-nslookup" class="card">
+      <h2>23. DNS &amp; nslookup</h2>
+      <p>The <strong>Domain Name System (DNS)</strong> translates human-readable domain names into IP addresses. <strong>nslookup</strong> and <strong>dig</strong> are the primary tools for querying DNS and diagnosing resolution issues. Understanding DNS is critical because many attacks exploit or abuse the DNS infrastructure.</p>
+
+      <h3>DNS Record Types</h3>
+      <table class="summary-table">
+        <thead><tr><th>Record</th><th>Purpose</th><th>Security Relevance</th></tr></thead>
+        <tbody>
+          <tr><td>A / AAAA</td><td>Maps domain to IPv4 / IPv6 address</td><td>DNS hijacking redirects these to malicious IPs</td></tr>
+          <tr><td>MX</td><td>Mail exchange server for the domain</td><td>MX poisoning enables email interception</td></tr>
+          <tr><td>CNAME</td><td>Alias for another domain name</td><td>Dangling CNAMEs can be hijacked (subdomain takeover)</td></tr>
+          <tr><td>TXT</td><td>Arbitrary text &mdash; SPF, DKIM, DMARC records</td><td>Email authentication; prevents spoofing</td></tr>
+          <tr><td>NS</td><td>Authoritative name servers for the domain</td><td>NS poisoning redirects all resolution</td></tr>
+          <tr><td>PTR</td><td>Reverse DNS &mdash; maps IP to domain</td><td>Used for verification in email and logging</td></tr>
+        </tbody>
+      </table>
+
+      <h3>nslookup Usage</h3>
+      <table class="summary-table">
+        <thead><tr><th>Command</th><th>Purpose</th></tr></thead>
+        <tbody>
+          <tr><td><code>nslookup example.com</code></td><td>Query default DNS for A record</td></tr>
+          <tr><td><code>nslookup -type=mx example.com</code></td><td>Query MX (mail) records</td></tr>
+          <tr><td><code>nslookup -type=ns example.com</code></td><td>Query authoritative name servers</td></tr>
+          <tr><td><code>nslookup -type=txt example.com</code></td><td>Query TXT records (SPF, DKIM, DMARC)</td></tr>
+          <tr><td><code>nslookup example.com 8.8.8.8</code></td><td>Query a specific DNS server (Google)</td></tr>
+        </tbody>
+      </table>
+
+      <h3>DNS-Based Attacks</h3>
+      <ul class="summary-list">
+        <li><strong>DNS Hijacking</strong> &mdash; Attacker modifies DNS records to redirect users to malicious sites. Detected by comparing <code>nslookup</code> results against known-good values.</li>
+        <li><strong>DNS Cache Poisoning</strong> &mdash; Corrupts a resolver&rsquo;s cache with forged responses, redirecting subsequent queries. Mitigated by DNSSEC.</li>
+        <li><strong>DNS Tunnelling</strong> &mdash; Encodes data inside DNS queries (long subdomain strings) to exfiltrate data or maintain C2 channels through firewalls that allow DNS.</li>
+        <li><strong>DNS Amplification DDoS</strong> &mdash; Attacker sends small queries with a spoofed source IP to open resolvers, which return large responses to the victim.</li>
+      </ul>
     </section>
 
 
